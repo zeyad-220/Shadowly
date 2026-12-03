@@ -869,9 +869,10 @@ $("#chkBtn").onclick=()=>{let ok=0,n=0;$$("#lineText input.gap").forEach(i=>{n++
 
 
 /* library files */
-const FILES=["voa","sfd","chad","eh","eep","bbc","lucy","tvs","rach","van"];let loaded=0,failed=0,rt=null;
+let FILES=[],loaded=0,failed=0,rt=null;
 function drain(){const q_=window.SHD_DATA||[];while(q_.length){const a=q_.shift();a.forEach(v=>{if(!LIB.some(x=>x.id===v.id))LIB.push(v)})}}
-FILES.forEach(f=>{const sc=document.createElement("script");sc.src="data/"+f+".js";sc.onload=()=>{loaded++;drain();clearTimeout(rt);rt=setTimeout(renderHome,120)};sc.onerror=()=>{failed++;if(failed===FILES.length){$("#rails").innerHTML='<p style="color:var(--warn)">Library files not found. Upload the data folder next to index.html (see instructions).</p>'}};document.head.appendChild(sc)});
+function loadLib(){FILES=window.SHD_FILES||["sfd","chad","eh","eep","bbc","lucy","tvs","rach","van"];FILES.forEach(f=>{const sc=document.createElement("script");sc.src="data/"+f+".js";sc.onload=()=>{loaded++;drain();clearTimeout(rt);rt=setTimeout(renderHome,120)};sc.onerror=()=>{failed++;if(failed===FILES.length){$("#rails").innerHTML='<p style="color:var(--warn)">Library files not found. Upload the data folder next to index.html (see instructions).</p>'}};document.head.appendChild(sc)})}
+{const fs=document.createElement("script");fs.src="data/files.js";fs.onload=loadLib;fs.onerror=loadLib;document.head.appendChild(fs)}
 
 function renderWhy(r){const el=$("#why");if(!el)return;if(r.noSpeech){el.innerHTML="";return}
   const l=S.lines[idx],ws=l.text.split(/\s+/);const miss=[],close=[];if(r.marks)ws.forEach((w,i)=>{const c=w.replace(/[^\w']/g,"");if(!c)return;if(r.marks[i]==="miss")miss.push(c);else if(r.marks[i]==="close")close.push(c)});
