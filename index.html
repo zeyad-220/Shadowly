@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>
 /* Shadowly guard: never a blank page. Names missing files and shows script errors. */
-window.__shd={req:{},err:[],v:"10"};
+window.__shd={req:{},err:[],v:"11"};
 window.shdMark=function(f,ok){__shd.req[f]=!!ok;shdBanner()};
 function shdBanner(){var miss=Object.keys(__shd.req).filter(function(k){return !__shd.req[k]});var er=__shd.err;
   if(!document.body)return;var b=document.getElementById("shdErr");if(!miss.length&&!er.length){if(b)b.remove();return}
@@ -18,7 +18,9 @@ window.addEventListener("error",function(e){if(e.target&&e.target!==window)retur
 window.addEventListener("unhandledrejection",function(e){__shd.err.push(String(e.reason&&e.reason.message||e.reason).slice(0,160));shdBanner()});
 document.addEventListener("DOMContentLoaded",shdBanner);
 </script>
-<style>#shdErr{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#3a1d18;color:#ffd9d0;border:1px solid #8a3b2e;border-radius:12px;padding:12px 40px 12px 14px;font:13.5px/1.5 system-ui,sans-serif}#shdErr button{position:absolute;right:10px;top:8px;color:inherit;background:none;border:0;font-size:16px;cursor:pointer}</style>
+<style>#shdErr{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#3a1d18;color:#ffd9d0;border:1px solid #8a3b2e;border-radius:12px;padding:12px 40px 12px 14px;font:13.5px/1.5 system-ui,sans-serif}#shdErr button{position:absolute;right:10px;top:8px;color:inherit;background:none;border:0;font-size:16px;cursor:pointer}@media(max-width:620px){html,body{max-width:100%;overflow-x:clip}}
+@media(max-width:620px){.dock{position:sticky;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:max(16px,env(safe-area-inset-bottom))}}
+</style>
 <title>Shadowly · English shadowing studio</title>
 <style>
 :root{
@@ -169,7 +171,7 @@ textarea{min-height:180px;resize:vertical;line-height:1.5}
 .sync.on{display:block}
 .kbd{font-size:11px;border:1px solid var(--line2);border-radius:6px;padding:1px 6px;color:var(--tx3);margin-inline-start:4px}
 @media(max-width:960px){
-  .grid{grid-template-columns:1fr}.side{position:static;max-height:520px}
+  .grid{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:520px}
   .stats{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:620px){
@@ -290,7 +292,7 @@ main{position:relative;z-index:0}
 .hero{animation:none}
 .estbar{margin:0 0 10px;padding:10px 14px;border-radius:12px;border:1px solid var(--warn);background:rgba(229,184,89,.08);font-size:13.5px;color:var(--tx2)}
 .estbar b{color:var(--warn)}
-@media(max-width:620px){.toolbar.big{top:98px}.lvls{width:100%;justify-content:space-between}.lvls .fc{flex:1;padding:9px 6px}}
+@media(max-width:620px){.toolbar.big{top:98px}.lvls{width:100%;justify-content:space-between;overflow-x:auto;scrollbar-width:none}.lvls .fc{flex:1 1 0;min-width:0;padding:9px 2px;font-size:13px;text-align:center}}
 .lvnote{font-size:12px;color:var(--tx3);flex:1 1 100%;margin:-4px 0 0 4px}
 .toolbar.big{position:static!important}
 .cmp{font-size:14.5px;margin:4px 0;color:var(--tx2)}.cmp span{display:inline-block;min-width:62px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}.cmp b{color:var(--tx)}
@@ -304,7 +306,7 @@ main{position:relative;z-index:0}
 .l-tabbtn{flex:none;padding:8px 16px;border-radius:999px;color:var(--tx2);font-weight:600;font-size:14px;transition:.2s}
 .l-tabbtn.on{background:var(--ac);color:#17130a}
 .l-body{display:flex;flex-direction:column;gap:16px;animation:lfade .35s ease}
-@keyframes lfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes lfade{from{opacity:.6;transform:translateY(6px)}to{opacity:1;transform:none}}
 .l-lead{color:var(--tx2);max-width:68ch}
 .l-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .l-search{flex:1;min-width:200px;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--tx);font:inherit}
@@ -728,8 +730,9 @@ function endSync(){syncing=false;$("#syncBox").classList.remove("on");try{player
 /* ---------- recording ---------- */
 const SRAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
 const _ua=navigator.userAgentData;const chromiumOnly=!!(_ua&&_ua.brands&&_ua.brands.some(b=>/Chromium/i.test(b.brand))&&!_ua.brands.some(b=>/Google Chrome|Microsoft Edge|Opera|Samsung/i.test(b.brand)));
+const isMobile=/Android|iPhone|iPad|Mobile|SamsungBrowser/i.test(navigator.userAgent)||(("ontouchstart" in window)&&Math.min(screen.width,screen.height)<820);
 const srPref=()=>localStorage.getItem("shd_srpref")||"";
-const useLocal=()=>!!(window.STT&&STT.supported())&&(localStorage.getItem("shd_srmode")==="local"||!SRAPI||srPref()==="local"||(srPref()!=="ws"&&chromiumOnly));
+const useLocal=()=>!!(window.STT&&STT.supported())&&(localStorage.getItem("shd_srmode")==="local"||!SRAPI||srPref()==="local"||(srPref()!=="ws"&&(chromiumOnly||isMobile)));
 const localOK=()=>!!(window.STT&&STT.supported());
 let srDone=null,srErr="",srBase="",srRun=false;let stream=null,mr=null,chunks=[],ac=null,an=null,raf=null,sr=null,srText="",recT0=0,autoStop=null,heardSpeech=false,lastVoice=0,aborted=false;
 function setState(a,b){$("#recState").textContent=a;$("#recHint").textContent=b}
@@ -797,7 +800,7 @@ async function onRecStop(){
   await new Promise(r=>setTimeout(r,150));try{sr&&sr.abort&&sr.abort()}catch{}sr=null;
   const blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});
   const l=S.lines[idx];if(l.rec)URL.revokeObjectURL(l.rec.url);
-  if(!srText.trim()&&localOK()&&(useLocal()||/network|service-not-allowed|language-not-supported/.test(srErr)))await localTranscribe(blob);
+  if(!srText.trim()&&localOK()&&(isMobile||useLocal()||/network|service-not-allowed|language-not-supported/.test(srErr)))await localTranscribe(blob);
   else if(srText.trim()&&SRAPI&&srPref()!=="local")try{localStorage.setItem("shd_srpref","ws")}catch{}
   const res=await analyse(blob,l);l.rec={blob,url:URL.createObjectURL(blob)};l.lastRes=res;
   record(res,l);busy=null;showResult(res);
@@ -814,7 +817,7 @@ async function localTranscribe(blob){
     if(mx<.01){srErr="local";return}
     if(!STT.isReady()){setState(ar?"بحمّل الموديل...":"Loading the speech model…",ar?"أول مرة بتاخد وقت. المرات الجاية أسرع بكتير.":"The first time takes a while. After that it is much faster.");sttBar(1,.02)}
     await STT.load();sttBar(0);setState(ar?"بكتب اللي قلته...":"Transcribing on your device…",ar?"من غير إنترنت ولا خدمة جوجل.":"No internet or Google service needed.");
-    const text=await STT.transcribe(pcm);srText=cleanLocal(text);srErr=srText?"":"local";
+    const text=await STT.transcribe(pcm);srText=cleanLocal(text);srErr=srText?"":"empty";
   }catch(e){console.warn("local STT failed",e);srErr="local-failed"}
   finally{if(unsub)unsub();sttBar(0)}
 }
@@ -830,6 +833,7 @@ function align(target,said){
   while(i>0&&j>0){const e=eq(target[i-1],said[j-1]);if(e&&dp[i][j]===dp[i-1][j-1]+e){marks[i-1]=e===2?"ok":"close";ms[j-1]=true;i--;j--}else if(dp[i-1][j]>=dp[i][j-1])i--;else j--}
   marks.ms=ms;return marks;
 }
+const speechNone=(b,d)=>d<.3;
 async function analyse(blob,l){
   let buf=null,speechDur=0,pauses=0,peaks=null,total=0;
   try{buf=await decode(blob);const d=buf.getChannelData(0),sr_=buf.sampleRate,fr=Math.floor(sr_*.02);const rms=[];for(let i=0;i+fr<d.length;i+=fr){let s=0;for(let k=0;k<fr;k++)s+=d[i+k]*d[i+k];rms.push(Math.sqrt(s/fr))}
@@ -838,8 +842,8 @@ async function analyse(blob,l){
     total=buf.duration;const N=300,step=Math.floor(d.length/N);peaks=[];for(let i=0;i<N;i++){let mn=0,mxv=0;for(let k=0;k<step;k++){const v=d[i*step+k];if(v<mn)mn=v;if(v>mxv)mxv=v}peaks.push([mn,mxv])}
     peaks._first=first*.02;peaks._last=(last+1)*.02;
   }catch(e){}
-  const tw=norm(l.text);let acc=null,marks=null,said=srText,extra=[];const srOK=!!(SRAPI||localOK());
-  if(said){const sw=norm(said);marks=align(tw,sw);extra=sw.filter((w,k)=>!marks.ms[k]);const pts=marks.reduce((a,m)=>a+(m==="ok"?1:m==="close"?.7:0),0);acc=Math.round(pts/(tw.length+extra.length*.5)*100)}else if(srOK&&!/not-allowed|service-not-allowed|audio-capture|network|language-not-supported|start-failed|local-failed/.test(srErr)){acc=0;marks=tw.map(()=>"miss")}
+  const tw=norm(l.text);let acc=null,marks=null,said=srText,extra=[];const srOK=!!(SRAPI||localOK());if(!srText&&srOK&&!speechNone(buf,speechDur)&&!/not-allowed|service-not-allowed|audio-capture|network|language-not-supported|start-failed|local-failed|empty/.test(srErr))srErr="empty";
+  if(said){const sw=norm(said);marks=align(tw,sw);extra=sw.filter((w,k)=>!marks.ms[k]);const pts=marks.reduce((a,m)=>a+(m==="ok"?1:m==="close"?.7:0),0);acc=Math.round(pts/(tw.length+extra.length*.5)*100)}else if(srOK&&!/not-allowed|service-not-allowed|audio-capture|network|language-not-supported|start-failed|local-failed|empty/.test(srErr)){acc=0;marks=tw.map(()=>"miss")}
   const ref=hasTiming(l)?(l.end-l.start)/rate:tw.length/2.6/rate;
   let pace=null;if(speechDur>0){const r=speechDur/ref;pace=Math.round(clamp(100-Math.abs(1-r)*110,0,100));}
   const noSpeech=speechDur<.3;
@@ -847,7 +851,7 @@ async function analyse(blob,l){
   let score,heard=!!(said&&said.trim());
   if(noSpeech)score=0;
   else if(acc!=null){const q=(0.8+0.1*(pace??70)/100+0.1*(flu??70)/100);score=Math.round(clamp(acc*q,0,100))}
-  else if(srOK&&/not-allowed|service-not-allowed|audio-capture|network|language-not-supported|start-failed|local-failed/.test(srErr)){score=Math.min(35,Math.round((pace??40)*.2+(flu??40)*.15))}
+  else if(srOK&&/not-allowed|service-not-allowed|audio-capture|network|language-not-supported|start-failed|local-failed|empty/.test(srErr)){score=Math.min(35,Math.round((pace??40)*.2+(flu??40)*.15))}
   else if(srOK){score=Math.min(8,Math.round(((pace??0)+(flu??0))/30))} // recogniser heard nothing usable
   else score=Math.min(35,Math.round((pace??40)*.2+(flu??40)*.15)); // no recogniser: pace-only estimate, capped
   return{score,acc,pace,flu,extra,tw,marks,said,srOK,srErr:said?"":srErr,peaks,total,speechDur,ref,noSpeech,pauses};
@@ -870,7 +874,7 @@ function showResult(r,quiet){
   let n=0;const el=$("#scoreN");const go=()=>{n+=Math.max(1,Math.round((r.score-n)/6));if(n>r.score)n=r.score;el.textContent=n;if(n<r.score)requestAnimationFrame(go)};quiet?el.textContent=r.score:go();
   $("#mAcc").textContent=r.acc==null?"n/a":r.acc+"%";$("#mPace").textContent=r.pace==null?"-":r.pace+"%";$("#mFlu").textContent=r.flu==null?"-":r.flu+"%";
   if(r.marks)$("#lineText").innerHTML=wordsHTML(S.lines[idx].text,r.marks);
-  $("#said").innerHTML=r.noSpeech?"<b>"+(LANG==="ar"?"مسمعتش صوت. جرّب تاني وقرّب من الميكروفون.":"I couldn't hear you. Try again, a bit closer to the mic.")+"</b>":r.said?`<div class="cmp"><span>${LANG==="ar"?"المطلوب":"Target"}</span> ${esc(S.lines[idx].text)}</div><div class="cmp"><span>${LANG==="ar"?"سمعتك":"I heard"}</span> <b>${esc(r.said)}</b></div>`:(r.srOK?(/local-failed/.test(r.srErr)?(LANG==="ar"?"موديل الكلام المحلي مشتغلش. اتأكد إن الإنترنت شغال أول مرة (للتحميل) وحدّث الصفحة وجرّب تاني. الدرجة تقدير للسرعة فقط.":"The on-device speech model could not run. It needs internet once to download. Reload the page and try again. The score here is a pace-only estimate."):/not-allowed|service-not-allowed/.test(r.srErr)?"Speech recognition is blocked. Allow the microphone for this site in Chrome (lock icon in the address bar), then try again. The score here is a pace-only estimate.":/network/.test(r.srErr)?"Speech recognition could not reach Chrome\u2019s online service. Check your internet and try again. The score here is a pace-only estimate."+(window.STT?"":" The on-device fallback is missing: upload data/stt.js and data/stt-ui.js."):/audio-capture|start-failed|language-not-supported/.test(r.srErr)?"The recogniser could not use the microphone (another app or tab may be holding it). Close other apps that use the mic and try again. The score here is a pace-only estimate.":(LANG==="ar"?"التعرف على الكلام مسمعش كلمات واضحة، فالدرجة قريبة من صفر. جرّب تاني بصوت أوضح وقرّب من الميكروفون.":"The mic recorded sound, but the recogniser did not catch any words, so the score is near zero. Try again, a little louder and closer to the mic.")):(LANG==="ar"?"متصفحك مبيدعمش التعرف على الكلام، فمفيش تقييم للكلمات. الدرجة تقدير للسرعة فقط. استخدم Chrome.":"Your browser has no speech recognition, so the words are not checked. The score is a pace-only estimate. Use Chrome."));
+  $("#said").innerHTML=r.noSpeech?"<b>"+(LANG==="ar"?"مسمعتش صوت. جرّب تاني وقرّب من الميكروفون.":"I couldn't hear you. Try again, a bit closer to the mic.")+"</b>":r.said?`<div class="cmp"><span>${LANG==="ar"?"المطلوب":"Target"}</span> ${esc(S.lines[idx].text)}</div><div class="cmp"><span>${LANG==="ar"?"سمعتك":"I heard"}</span> <b>${esc(r.said)}</b></div>`:(r.srOK?(/local-failed/.test(r.srErr)?(LANG==="ar"?"موديل الكلام المحلي مشتغلش. اتأكد إن الإنترنت شغال أول مرة (للتحميل) وحدّث الصفحة وجرّب تاني. الدرجة تقدير للسرعة فقط.":"The on-device speech model could not run. It needs internet once to download. Reload the page and try again. The score here is a pace-only estimate."):/not-allowed|service-not-allowed/.test(r.srErr)?"Speech recognition is blocked. Allow the microphone for this site in Chrome (lock icon in the address bar), then try again. The score here is a pace-only estimate.":/network/.test(r.srErr)?"Speech recognition could not reach Chrome\u2019s online service. Check your internet and try again. The score here is a pace-only estimate."+(window.STT?"":" The on-device fallback is missing: upload data/stt.js and data/stt-ui.js."):/empty/.test(r.srErr)?(LANG==="ar"?"الصوت اتسجّل بس مقدرتش أطلّع منه كلمات، فالكلمات مش متقيّمة (مش هتتحسب غلط). جرّب تاني بصوت أعلى وقرّب من الميكروفون. الدرجة تقدير للسرعة فقط.":"Your voice was recorded, but I could not pick out words, so the words are not scored (nothing is marked wrong). Try again a bit louder and closer to the mic. The score is a pace-only estimate."):/audio-capture|start-failed|language-not-supported/.test(r.srErr)?"The recogniser could not use the microphone (another app or tab may be holding it). Close other apps that use the mic and try again. The score here is a pace-only estimate.":(LANG==="ar"?"التعرف على الكلام مسمعش كلمات واضحة، فالدرجة قريبة من صفر. جرّب تاني بصوت أوضح وقرّب من الميكروفون.":"The mic recorded sound, but the recogniser did not catch any words, so the score is near zero. Try again, a little louder and closer to the mic.")):(LANG==="ar"?"متصفحك مبيدعمش التعرف على الكلام، فمفيش تقييم للكلمات. الدرجة تقدير للسرعة فقط. استخدم Chrome.":"Your browser has no speech recognition, so the words are not checked. The score is a pace-only estimate. Use Chrome."));
   const tips=[];
   if(r.marks){const miss=S.lines[idx].text.split(/\s+/).filter((w,i)=>r.marks[i]==="miss").slice(0,4);if(miss.length)tips.push((LANG==="ar"?"ركّز على: ":"Work on: ")+miss.map(w=>`<b>${esc(w.replace(/[^\w']/g,""))}</b>`).join(", ")+(LANG==="ar"?" (اضغط على الكلمة تسمعها)":" (tap a word to hear it)"))}
   if(r.pace!=null&&r.speechDur>r.ref*1.25)tips.push(LANG==="ar"?"أبطأ من الأصل. جرّب تسرّع شوية وتربط الكلمات.":"You are slower than the original. Link the words and keep moving.");
@@ -978,7 +982,7 @@ function loadLib(){FILES=window.SHD_FILES||["sfd","chad","eh","eep","bbc","lucy"
   const prog=()=>{const el=$("#loadMsg");if(el)el.textContent=`Loading library… ${done}/${tot}`;const b=$("#loadBar");if(b)b.style.width=(done/tot*100)+"%"};
   const fin=()=>{done++;prog();if(done===tot){drain();LOADING=false;if(!LIB.length)$("#rails").innerHTML='<p style="color:var(--warn)">Library files not found: '+Object.keys(__shd.req).filter(k=>!__shd.req[k]).join(', ')+'. Upload the data folder next to index.html.</p>';else renderHome()}};
   FILES.forEach(f=>{const sc=document.createElement("script");sc.src="data/"+f+".js";sc.onload=()=>{shdMark("data/"+f+".js",true);fin()};sc.onerror=()=>{shdMark("data/"+f+".js",false);fin()};document.head.appendChild(sc)})}
-{const fs=document.createElement("script");fs.src="data/files.js?v=10";fs.onload=function(){shdMark("data/files.js",true);loadLib()};fs.onerror=function(){shdMark("data/files.js",false);loadLib()};document.head.appendChild(fs)}
+{const fs=document.createElement("script");fs.src="data/files.js?v=11";fs.onload=function(){shdMark("data/files.js",true);loadLib()};fs.onerror=function(){shdMark("data/files.js",false);loadLib()};document.head.appendChild(fs)}
 
 
 /* ---------- site files check (Progress) ---------- */
@@ -1077,11 +1081,11 @@ if(sessions.length){/* keep empty state; resume lives in Library */}
 window.addEventListener("resize",()=>{if(S&&S.lines[idx]&&S.lines[idx].lastRes&&$("#result").classList.contains("on"))drawWave(S.lines[idx].lastRes)});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&player&&playerReady)try{player.pauseVideo()}catch{}});
 </script>
-<script src="data/learn.js?v=10" onload="shdMark('data/learn.js',true)" onerror="shdMark('data/learn.js',false)"></script>
-<script src="data/resources.js?v=10" onload="shdMark('data/resources.js',true)" onerror="shdMark('data/resources.js',false)"></script>
-<script src="data/learn-app.js?v=10" onload="shdMark('data/learn-app.js',true)" onerror="shdMark('data/learn-app.js',false)"></script>
-<script src="data/stt.js?v=10" onload="shdMark('data/stt.js',true)" onerror="shdMark('data/stt.js',false)"></script>
-<script src="data/stt-ui.js?v=10" onload="shdMark('data/stt-ui.js',true)" onerror="shdMark('data/stt-ui.js',false)"></script>
+<script src="data/learn.js?v=11" onload="shdMark('data/learn.js',true)" onerror="shdMark('data/learn.js',false)"></script>
+<script src="data/resources.js?v=11" onload="shdMark('data/resources.js',true)" onerror="shdMark('data/resources.js',false)"></script>
+<script src="data/learn-app.js?v=11" onload="shdMark('data/learn-app.js',true)" onerror="shdMark('data/learn-app.js',false)"></script>
+<script src="data/stt.js?v=11" onload="shdMark('data/stt.js',true)" onerror="shdMark('data/stt.js',false)"></script>
+<script src="data/stt-ui.js?v=11" onload="shdMark('data/stt-ui.js',true)" onerror="shdMark('data/stt-ui.js',false)"></script>
 
 </body>
 </html>
