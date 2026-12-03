@@ -169,7 +169,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 .top{position:sticky}
 .view.on{animation:vin .5s cubic-bezier(.2,.7,.2,1)}
 @keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero{position:relative;overflow:hidden;border-radius:28px;border:1px solid var(--line);min-height:430px;display:flex;align-items:center;background:linear-gradient(135deg,#14170f 0%,#0e1110 55%,#121614 100%);box-shadow:var(--shadow)}
+.hero{position:relative;overflow:hidden;border-radius:28px;border:1px solid var(--line);min-height:380px;display:flex;align-items:center;background:linear-gradient(135deg,#14170f 0%,#0e1110 55%,#121614 100%);box-shadow:var(--shadow)}
 :root.light .hero{background:linear-gradient(135deg,#fbf5e6,#f3ecdb)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero-in{position:relative;z-index:2;padding:54px 48px;max-width:720px}
@@ -259,6 +259,24 @@ input.gap.okk{border-color:var(--ok);color:var(--ok)}input.gap.bad{border-color:
 body.isrec .top{box-shadow:0 0 0 2px rgba(229,118,107,.5) inset}
 @media(max-width:900px){.floats{display:none}}
 @media(max-width:620px){.logo span{display:inline!important}.top{flex-wrap:wrap}.tabs{order:3;width:100%;justify-content:space-between;margin:0!important}.tab{flex:1;text-align:center}.toolbar{top:98px!important}.cd{font-size:56px}}
+.floats{right:4%!important;width:300px!important}
+@media(max-width:1250px){.floats{display:none!important}}
+.top{z-index:1000!important}
+.stage{isolation:isolate;z-index:0}
+main{position:relative;z-index:0}
+.toolbar.big{margin:0 0 16px;top:62px;padding:12px 0;gap:10px 14px}
+.toolbar.big input{max-width:260px;flex:none}
+.lvls{display:flex;gap:6px;padding:4px;border:1px solid var(--line2);border-radius:999px;background:var(--card)}
+.lvls .fc{border:0;background:transparent;padding:9px 15px;font-size:14.5px}
+.lvls .fc.on{background:var(--ac);color:#17130a}
+.toolbar.big .fchips{flex:1 1 100%;flex-wrap:wrap;overflow:visible}
+.toolbar.big .fc{padding:9px 17px;font-size:14.5px}
+.hero{animation:none}
+.estbar{margin:0 0 10px;padding:10px 14px;border-radius:12px;border:1px solid var(--warn);background:rgba(229,184,89,.08);font-size:13.5px;color:var(--tx2)}
+.estbar b{color:var(--warn)}
+@media(max-width:620px){.toolbar.big{top:98px}.lvls{width:100%;justify-content:space-between}.lvls .fc{flex:1;padding:9px 6px}}
+.lvnote{font-size:12px;color:var(--tx3);flex:1 1 100%;margin:-4px 0 0 4px}
+.toolbar.big{position:static!important}
 </style>
 </head>
 <body>
@@ -279,17 +297,17 @@ body.isrec .top{box-shadow:0 0 0 2px rgba(229,118,107,.5) inset}
 
 <main>
 <section class="view on" id="v-home">
+  <div class="toolbar big"><input type="text" id="search" placeholder="Search videos, channels, topics…"><div class="lvls" id="lvls"></div><div class="fchips" id="fchips"></div><div class="lvnote">Level: written in the video title when it has one (e.g. B2–C1). A "~" means my estimate from sentence length and vocabulary.</div></div>
   <div class="hero"><canvas id="heroCv"></canvas>
     <div class="hero-in">
       <div class="eyebrow"><i></i><span data-i="eyebrow">English shadowing studio</span></div>
       <h1 data-h1>Don't just listen.<br><em>Echo</em> it.</h1>
       <p data-i="heroP">Pick a real video, copy the speaker line by line, and see exactly how close you sound. Every day, a little closer.</p>
       <div class="row"><button class="btn pri lg" id="heroStart"><span data-i="heroGo">Start today's pick</span></button><button class="btn lg" onclick="openImport('yt')"><span data-i="addOwn">Add your own link</span></button></div>
-      <div class="floats"><div class="fl a"><b>92</b><span>Score</span></div><div class="fl b"><b>🔥 12</b><span>Day streak</span></div><div class="fl c"><b>420+</b><span>Videos ready</span></div></div>
+      
       <div class="hstats"><div><b id="hVid">0</b><span data-i="hVideos">Videos</span></div><div><b id="hCh">0</b><span data-i="hChannels">Channels</span></div><div><b id="hLines">0</b><span data-i="hLines">Lines shadowed</span></div></div>
     </div></div>
   <div class="marq"><div id="marq"></div></div>
-  <div class="toolbar"><input type="text" id="search" placeholder="Search videos, channels, topics…"><div class="fchips" id="fchips"></div></div>
   <div id="rails"></div>
 </section>
 
@@ -321,7 +339,7 @@ body.isrec .top{box-shadow:0 0 0 2px rgba(229,118,107,.5) inset}
             <div class="row" style="gap:6px"><button class="btn sm ghost" id="hideBtn"><span data-i="hide">Hide text</span><span class="kbd">H</span></button></div></div>
           <div class="line" id="lineText" dir="ltr"></div><div class="cd" id="cd"></div>
           <div class="sync" id="syncBox"></div>
-          <div class="ctrl" id="timeRow" style="margin-top:10px"><span class="lbl" style="margin-inline-end:4px">Timing</span>
+          <div class="estbar" id="estBar" style="display:none"><b>Timing is estimated.</b> Press Listen. If the video says something else, play to where the speaker really starts this line and tap "Line starts here". The next lines re-align.</div><div class="ctrl" id="timeRow" style="margin-top:10px"><span class="lbl" style="margin-inline-end:4px">Timing</span>
             <button class="btn sm pri" id="tHere">⏱ Line starts here</button><label class="offl">Offset <input type="range" id="offR" min="-20" max="20" step="0.1" value="0"><b id="offV">0s</b></label><button class="btn sm" id="anchClr">Reset timing</button><button class="btn sm" id="tm">Start −0.3s</button><button class="btn sm" id="tp">Start +0.3s</button><button class="btn sm" id="tem">End −0.3s</button><button class="btn sm" id="tep">End +0.3s</button>
             <button class="btn sm on" id="gapBtn">Fill gaps</button><button class="btn sm pri" id="chkBtn" style="display:none">Check</button></div>
           <div class="ctrl">
@@ -448,7 +466,7 @@ let player=null,playerReady=false,tick=null,tts=null;
 
 /* ---------- tabs ---------- */
 document.addEventListener("click",e=>{if(e.target.closest("#logoBtn")){$(`.tab[data-v=home]`).click();scrollTo({top:0,behavior:"smooth"})}});
-$$(".tab").forEach(b=>b.onclick=()=>{if(b.dataset.v!=="studio"){try{if(busy==="rec"||busy==="wait")stopRec(true);releaseMic()}catch{}}$$(".tab").forEach(x=>x.classList.toggle("on",x===b));$$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));if(b.dataset.v==="library")renderLib();if(b.dataset.v==="home")renderHome();if(b.dataset.v==="progress")renderProgress()});
+$$(".tab").forEach(b=>b.onclick=()=>{if(b.dataset.v!=="studio"){try{if(busy==="rec"||busy==="wait")stopRec(true);releaseMic()}catch{}}$$(".tab").forEach(x=>x.classList.toggle("on",x===b));if(b.dataset.v==="home"){setTimeout(()=>{try{renderHome();$$("#v-home .rv").forEach(e=>e.classList.add("in"));const m=$("#marq");m.style.animation="none";void m.offsetWidth;m.style.animation=""}catch{}},0)}$$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));if(b.dataset.v==="library")renderLib();if(b.dataset.v==="home")renderHome();if(b.dataset.v==="progress")renderProgress()});
 function goTab(n){$(`.tab[data-v=${n}]`).click()}
 $("#themeBtn").onclick=()=>{const l=document.documentElement.classList.toggle("light");store.set("light",l)};
 if(store.get("light",false))document.documentElement.classList.add("light");
@@ -544,7 +562,7 @@ function renderList(){
   $$(".ti").forEach(e=>e.onclick=()=>{showLine(+e.dataset.i);listen()});
 }
 function wordsHTML(text,marks){if(gaps&&!marks){let k=0;return text.split(/(\s+)/).map(p=>{if(!p.trim())return p;const i=k++;const core=p.replace(/[^\w']/g,"");if(i%3===1&&core.length>2){const pre=p.match(/^[^\w']*/)[0],post=p.match(/[^\w']*$/)[0];return pre+`<input class="gap" data-a="${esc(core)}" style="width:${core.length*.62+1.4}em" autocomplete="off" autocapitalize="off" spellcheck="false">`+post}return `<span class="w" data-w="${i}">${esc(p)}</span>`}).join("")}let n=0;return text.split(/(\s+)/).map(p=>{if(!p.trim())return p;const k=marks?marks[n]:"";const i=n++;return `<span class="w ${k||""}" data-w="${i}">${esc(p)}</span>`}).join("")}
-function showLine(i,quiet){
+function showLine(i,quiet){try{const eb=$("#estBar");if(eb)eb.style.display=(S&&S.yt&&S.est&&!(S.anchors&&S.anchors.length))?"block":"none"}catch{}
   stopAll(true);idx=clamp(i,0,S.lines.length-1);const l=S.lines[idx];
   $("#lineText").innerHTML=wordsHTML(l.text);
   $("#lineNo").textContent=`Line ${idx+1} / ${S.lines.length}`;
@@ -569,7 +587,7 @@ $("#hideBtn").onclick=()=>{hidden=!hidden;applyHide()};
 function loadYT(id){ytBad=false;{const o=document.getElementById("ytfail");if(o)o.remove()}
   const make=()=>{
     if(player&&player.loadVideoById){player.cueVideoById(id);autoWait();return}
-    const opts={videoId:id,playerVars:{playsinline:1,rel:0,modestbranding:1,controls:1},events:{onReady:()=>{playerReady=true;autoWait()},onError:e=>ytFail(e.data)}};
+    const opts={videoId:id,playerVars:{playsinline:1,rel:0,modestbranding:1,controls:1,cc_load_policy:0,iv_load_policy:3,disablekb:0},events:{onReady:()=>{playerReady=true;autoWait()},onError:e=>ytFail(e.data)}};
     if(location.protocol.startsWith("http"))opts.playerVars.origin=location.origin;
     player=new YT.Player("yt",opts);
   };
@@ -818,7 +836,7 @@ document.addEventListener("keydown",e=>{
 
 /* ===== v2 additions ===== */
 const LIB=[];
-function applyAuto(d,soft){S.dur=d;S.anchors=[];const sum=S.lines.reduce((a,l)=>a+l.text.length,0);const tot=Math.max(sum,S.tc||0);let t=d*.02;const span=d*.95;S.lines.forEach(l=>{const len=l.text.length/tot*span;l.start=t;l.end=t+len;t+=len});S.needsTime=false;saveSession();const i=idx;renderAll();showLine(i,true);if(!soft)toast(LANG==="ar"?"التوقيت تقريبي. عدّله بـ Tap-sync لو محتاج.":"Rough timing set. Refine it with Tap-sync.")}
+function applyAuto(d,soft){S.dur=d;S.anchors=[];const sum=S.lines.reduce((a,l)=>a+l.text.length,0);const tot=Math.max(sum,S.tc||0);let t=d*.02;const span=d*.95;S.lines.forEach(l=>{const len=l.text.length/tot*span;l.start=t;l.end=t+len;t+=len});S.needsTime=false;S.est=true;saveSession();const i=idx;renderAll();showLine(i,true);if(!soft)toast(LANG==="ar"?"التوقيت تقريبي. عدّله بـ Tap-sync لو محتاج.":"Rough timing set. Refine it with Tap-sync.")}
 function autoWait(){if(!S||!S.yt||!S.needsTime)return;let n=0;const iv=setInterval(()=>{if(!S||!S.needsTime){clearInterval(iv);return}let d=0;try{d=player.getDuration()}catch{}if(d>0){clearInterval(iv);applyAuto(d,true)}else if(++n>30){clearInterval(iv);toast(LANG==="ar"?"دوس تشغيل على الفيديو مرة وبعدين Auto-time":"Press play on the video once, then tap Auto-time.")}},400)}
 let karaT=[];
 function clearKara(){karaT.forEach(clearTimeout);karaT=[];const L=$("#lineText");if(L){L.classList.remove("kara");L.querySelectorAll(".w").forEach(w=>w.classList.remove("now","past"))}}
@@ -881,20 +899,26 @@ document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.c
 document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".vc");if(c)c.style.transform=""});
 
 /* Home */
-let CH=[];let fch="All",q="";
+let CH=[];let fch="All",q="",flv="All";
+const CEF=["A1","A2","B1","B2","C1","C2"];
+function calcLv(){if(!LIB.length||LIB[0].cf)return;const sc=LIB.map(v=>{const t=v.l.join(" ");const w=t.split(/\s+/).filter(Boolean);const lw=w.filter(x=>x.replace(/\W/g,"").length>=8).length/Math.max(1,w.length);return w.length/Math.max(1,v.l.length)+lw*60});const so=[...sc].sort((a,b)=>a-b);const cut=[.15,.40,.68,.88,.96].map(p=>so[Math.min(so.length-1,Math.floor(so.length*p))]);
+LIB.forEach((v,i)=>{const m=v.t.match(/\b([ABC][12])\s*(?:[-–—\/]|to)\s*([ABC][12])\b/i)||v.t.match(/\b([ABC][12])\b/i);let a,b,est=false;if(m){a=CEF.indexOf(m[1].toUpperCase());b=m[2]?CEF.indexOf(m[2].toUpperCase()):a;if(b<a)[a,b]=[b,a]}else{est=true;a=b=cut.filter(c=>sc[i]>c).length}v.cf=[a,b];v.cest=est;v.lx=est?"~"+CEF[a]:(a===b?CEF[a]:CEF[a]+"–"+CEF[b])})}
 function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
-function vcard(v,k){const best=(sessions.find(s=>s.yt===v.id)||{lines:[]}).lines;const done=best.filter(l=>l.best!=null).length;return `<button class="vc rv" data-id="${v.id}" style="--h:${hue(v.ch)};transition-delay:${(k%6)*60}ms"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.remove()"><span class="lv">${v.lv}</span><span class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div><div class="bd"><small>${esc(v.tp)} · ${v.l.length} lines</small><b>${esc(v.t)}</b>${done?`<div class="bar"><i style="width:${done/v.l.length*100}%"></i></div>`:""}</div></button>`}
+function vcard(v,k){const best=(sessions.find(s=>s.yt===v.id)||{lines:[]}).lines;const done=best.filter(l=>l.best!=null).length;return `<button class="vc rv" data-id="${v.id}" style="--h:${hue(v.ch)};transition-delay:${(k%6)*60}ms"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.remove()"><span class="lv">${v.lx||v.lv}</span><span class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div><div class="bd"><small>${esc(v.tp)} · ${v.l.length} lines</small><b>${esc(v.t)}</b>${done?`<div class="bar"><i style="width:${done/v.l.length*100}%"></i></div>`:""}</div></button>`}
 function addCard(){return `<button class="vc add rv" onclick="openImport('yt')"><div><div class="plus">+</div><b>${tr("addOwn")}</b><span style="font-size:13px">YouTube · text · SRT</span></div></button>`}
 function renderHome(){
-  CH=[...new Set(LIB.map(v=>v.ch))];
+  CH=[...new Set(LIB.map(v=>v.ch))];calcLv();
   $("#hVid").textContent=LIB.length;$("#hCh").textContent=CH.length;$("#hLines").textContent=stats.lines;
   {const n=CH.map(c=>esc(c)).join(" <i>◆</i> ");$("#marq").innerHTML=n+" <i>◆</i> "+n+" <i>◆</i> "}
+  $("#lvls").innerHTML=["All",...CEF].map(c=>`<button class="fc${c===flv?" on":""}" data-l="${c}">${c==="All"?"All levels":c}</button>`).join("");
+  $$("#lvls .fc").forEach(b=>b.onclick=()=>{flv=b.dataset.l;renderHome()});
   $("#fchips").innerHTML=["All",...CH].map(c=>`<button class="fc${c===fch?" on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
   $$("#fchips .fc").forEach(b=>b.onclick=()=>{fch=b.dataset.c;renderHome()});
+  {const f=!!(q||fch!=="All"||flv!=="All");$(".hero").style.display=f?"none":"";$(".marq").style.display=f?"none":""}
   const R=$("#rails");let h="";
   const recent=sessions.filter(s=>s.yt||true).slice(0,8);
-  if(q||fch!=="All"){
-    const m=LIB.filter(v=>(fch==="All"||v.ch===fch)&&(!q||(v.t+v.ch+v.tp+v.lv).toLowerCase().includes(q)));
+  if(q||fch!=="All"||flv!=="All"){
+    const m=LIB.filter(v=>(fch==="All"||v.ch===fch)&&(flv==="All"||(CEF.indexOf(flv)>=v.cf[0]&&CEF.indexOf(flv)<=v.cf[1]))&&(!q||(v.t+v.ch+v.tp+v.lv).toLowerCase().includes(q)));
     h=`<div class="grid-s">${m.map(vcard).join("")||'<p style="color:var(--tx3)">No matches.</p>'}${addCard()}</div>`;
   }else{
     if(recent.length)h+=`<div class="rail"><div class="rail-h"><h2>${LANG==="ar"?"كمّل من هنا":"Continue"}</h2></div><div class="row-s">${recent.map(s=>{const v=LIB.find(x=>x.id===s.yt);const done=s.lines.filter(l=>l.best!=null).length;return `<button class="vc rv" data-sess="${s.id}" style="--h:${hue(s.title)}"><div class="th">${s.yt?`<img loading="lazy" src="https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg" alt="" onerror="this.remove()">`:""}<span class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div><div class="bd"><small>${esc(s.sub||"")} · ${done}/${s.lines.length}</small><b>${esc(s.title)}</b><div class="bar"><i style="width:${done/s.lines.length*100}%"></i></div></div></button>`}).join("")}</div></div>`;
