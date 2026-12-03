@@ -279,6 +279,77 @@ main{position:relative;z-index:0}
 .toolbar.big{position:static!important}
 .cmp{font-size:14.5px;margin:4px 0;color:var(--tx2)}.cmp span{display:inline-block;min-width:62px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}.cmp b{color:var(--tx)}
 .loadbox{padding:30px 0;color:var(--tx2)}.lbar{height:4px;border-radius:4px;background:var(--line);margin:12px 0 22px;overflow:hidden;max-width:360px}.lbar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}.skel{display:flex;gap:16px}.skel i{flex:1;aspect-ratio:16/11;border-radius:18px;background:linear-gradient(100deg,var(--card) 30%,var(--bg2) 50%,var(--card) 70%);background-size:200% 100%;animation:skl 1.4s linear infinite}@keyframes skl{to{background-position:-200% 0}}
+
+/* ===== Learn hub ===== */
+#v-learn .l-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+#v-learn h1{font-size:34px}.l-sublead{color:var(--tx2);margin:6px 0 0;max-width:60ch}
+.l-sub{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;margin-bottom:22px;position:sticky;top:64px;z-index:12}
+.l-sub::-webkit-scrollbar{display:none}
+.l-tabbtn{flex:none;padding:8px 16px;border-radius:999px;color:var(--tx2);font-weight:600;font-size:14px;transition:.2s}
+.l-tabbtn.on{background:var(--ac);color:#17130a}
+.l-body{display:flex;flex-direction:column;gap:16px;animation:lfade .35s ease}
+@keyframes lfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.l-lead{color:var(--tx2);max-width:68ch}
+.l-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.l-search{flex:1;min-width:200px;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--tx);font:inherit}
+.l-chips{display:flex;gap:8px;flex-wrap:wrap}
+.l-chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx2);font-size:13.5px;font-weight:600;transition:.2s}
+.l-chip:hover{border-color:var(--line2)}.l-chip.on{background:var(--acd);color:var(--ac);border-color:var(--ac)}
+.l-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.l-cards.one{grid-template-columns:1fr;max-width:820px}
+.l-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:.2s}
+.l-card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.l-card.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.l-en{font-size:16.5px;font-weight:550;overflow-wrap:anywhere}
+.l-slot{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:var(--acd);color:var(--ac);padding:0 6px;border-radius:6px}
+.l-eg{color:var(--tx2);font-size:14px;font-style:italic;overflow-wrap:anywhere}
+.l-ar{direction:rtl;unicode-bidi:plaintext;color:var(--tx3);font-size:14px;line-height:1.7;text-align:start}
+.l-bar{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.l-ib{padding:5px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);font-size:12.5px;font-weight:650;color:var(--tx2);transition:.18s}
+.l-ib:hover{color:var(--ac);border-color:var(--ac)}.l-ib.ok{background:var(--ok);border-color:var(--ok);color:#0c1a10}
+.l-tag{align-self:flex-start;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ac);background:var(--acd);padding:2px 8px;border-radius:6px;margin-inline-start:6px}
+.l-card>.l-tag{margin:0}
+.l-irr{color:var(--warn)}.l-ipa{color:var(--tx3);font-weight:400}.l-arrow{color:var(--tx3)}
+.l-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.l-stack{display:flex;flex-direction:column;gap:12px}.l-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.l-big{font-family:var(--serif);font-size:64px;line-height:1;color:var(--ac)}.l-note{color:var(--tx3);font-size:13px;margin:0}
+.l-stat{display:flex;flex-direction:column;gap:8px}
+.l-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.l-day{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--tx3);font-size:11px}
+.l-day b{font-size:14px;color:var(--tx2)}.l-day.on{background:var(--ac);border-color:var(--ac);color:#17130a}.l-day.on b{color:#17130a}.l-day.today{outline:2px solid var(--tx);outline-offset:1px}
+.l-prompt{font-family:var(--serif);font-size:22px;margin:0;text-wrap:balance}
+.l-timer{font-family:ui-monospace,Menlo,monospace;font-size:30px;font-variant-numeric:tabular-nums}
+.l-pill{background:var(--acd);color:var(--ac);padding:3px 12px;border-radius:999px;font-weight:650;font-size:13px;flex:none}
+.l-rt{align-items:flex-start}
+#v-learn label{font-size:13px;color:var(--tx3);font-weight:600}
+#v-learn input[type=text],#v-learn input[type=number],#v-learn textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--tx);font:inherit;min-width:0}
+#v-learn textarea{resize:vertical}
+.l-h2{font-size:24px;margin:10px 0 0}.l-rh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px}
+.l-acc{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:0}
+.l-acc>summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.l-acc>summary::-webkit-details-marker{display:none}.l-acc>summary::after{content:"+";color:var(--tx3);font-size:20px}.l-acc[open]>summary::after{content:"\2212"}
+.l-st{display:flex;flex-direction:column;min-width:0}.l-st b{font-family:var(--serif);font-weight:500;font-size:17px;overflow-wrap:anywhere}.l-st small{color:var(--tx3);font-size:12.5px}
+.l-ab{padding:4px 16px 16px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}.l-ab:empty{display:none}
+.l-formula{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--acd);color:var(--ac);padding:8px 12px;border-radius:10px;margin-top:10px;overflow-wrap:anywhere}
+.l-exrow{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}.l-exrow>span{min-width:0;overflow-wrap:anywhere}
+.l-rule{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.l-turns{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.l-turn{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:start}
+.l-who{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);font-weight:700;padding-top:4px;overflow-wrap:anywhere}.l-turn.me .l-who{color:var(--ac)}
+.l-tx{overflow-wrap:anywhere;min-width:0}.l-turns.hide .l-turn.me .l-tx:not(.shown){filter:blur(6px);cursor:pointer;user-select:none}
+.l-para{margin:0;line-height:1.7;max-width:70ch}
+.l-bigline{font-family:var(--serif);font-size:26px;line-height:1.3;text-wrap:balance}.l-bigline.sm{font-size:19px}
+.l-line{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px}.l-line .l-tx{flex:1}
+.l-link{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--tx);min-width:0;transition:.2s}
+.l-link:hover{border-color:var(--ac);transform:translateY(-2px)}.l-link b{overflow-wrap:anywhere}.l-link small{color:var(--tx3)}
+.l-heat{max-width:380px;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.l-cell{aspect-ratio:1;border-radius:6px;background:var(--bg2);border:1px solid var(--line)}
+.l-cell.l1{background:var(--acd)}.l-cell.l2{background:var(--ac);opacity:.6}.l-cell.l3{background:var(--ac)}
+.l-tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:12px}.l-tot div{display:flex;flex-direction:column}.l-tot b{color:var(--tx);font-family:var(--serif);font-size:30px;font-weight:500}.l-tot span{color:var(--tx3);font-size:12px}
+.l-entry{border-inline-start:3px solid var(--ac);padding:2px 0 2px 12px}.l-entry small{color:var(--tx3)}
+.l-more{align-self:center}.l-mw{display:flex;justify-content:center}.l-speed button{font-size:12.5px}
+@media(max-width:620px){#v-learn h1{font-size:28px}.l-sub{top:96px}.l-turn{grid-template-columns:minmax(0,1fr) auto}.l-turn .l-who{grid-column:1/-1;padding-top:0}.l-bigline{font-size:22px}.l-big{font-size:52px}.l-cards{grid-template-columns:1fr}}
+.sttbar{display:none;height:6px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin-top:10px}.sttbar.on{display:block}.sttbar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
+.eng{display:flex;flex-direction:column;gap:12px}.eng .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.eng select{width:auto;max-width:100%;background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}
 </style>
 </head>
 <body>
@@ -286,6 +357,7 @@ main{position:relative;z-index:0}
   <button class="logo" id="logoBtn" aria-label="Shadowly home"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="var(--ac)" stroke-width="1.5"/><path d="M7 16h2.5M12 11v10M16 7v18M20 11v10M22.5 16H25" stroke="var(--ac)" stroke-width="2" stroke-linecap="round"/></svg><span>Shadowly</span></button>
   <nav class="tabs">
     <button class="tab on" data-v="home" data-i="home">Home</button>
+    <button class="tab" data-v="learn" data-i="learn">Learn</button>
     <button class="tab" data-v="studio" data-i="studio">Studio</button>
     <button class="tab" data-v="library" data-i="library">Library</button>
     <button class="tab" data-v="progress" data-i="progress">Progress</button>
@@ -305,13 +377,15 @@ main{position:relative;z-index:0}
       <div class="eyebrow"><i></i><span data-i="eyebrow">English shadowing studio</span></div>
       <h1 data-h1>Don't just listen.<br><em>Echo</em> it.</h1>
       <p data-i="heroP">Pick a real video, copy the speaker line by line, and see exactly how close you sound. Every day, a little closer.</p>
-      <div class="row"><button class="btn pri lg" id="heroStart"><span data-i="heroGo">Start today's pick</span></button></div>
+      <div class="row"><button class="btn pri lg" id="heroStart"><span data-i="heroGo">Start today's pick</span></button><button class="btn lg" id="heroLearn"><span data-i="heroLearn">Daily mission</span></button></div>
       
       <div class="hstats"><div><b id="hVid">0</b><span data-i="hVideos">Videos</span></div><div><b id="hCh">0</b><span data-i="hChannels">Channels</span></div><div><b id="hLines">0</b><span data-i="hLines">Lines shadowed</span></div></div>
     </div></div>
   <div class="marq"><div id="marq"></div></div>
   <div id="rails"></div>
 </section>
+
+<section class="view" id="v-learn"><div id="lrnRoot"></div></section>
 
 <section class="view" id="v-studio">
   <div class="empty" id="emptyState">
@@ -355,6 +429,7 @@ main{position:relative;z-index:0}
           <div class="stat">
             <div class="state" id="recState">Ready</div>
             <div class="hint" id="recHint">Tap the mic when you are ready.</div>
+            <div class="sttbar" id="sttBar"><i></i></div>
             <div class="meter"><i id="meter"></i></div><canvas class="live" id="liveCv"></canvas>
           </div>
           <div class="seg" id="modeSeg">
@@ -440,6 +515,7 @@ main{position:relative;z-index:0}
 /* ---------- i18n ---------- */
 const I={en:{studio:"Studio",home:"Home",eyebrow:"English shadowing studio",heroP:"Pick a real video, copy the speaker line by line, and see exactly how close you sound. Every day, a little closer.",heroGo:"Start today's pick",addOwn:"Add your own link",hVideos:"Videos",hChannels:"Channels",hLines:"Lines shadowed",library:"Saved",progress:"Progress",goal:"Today",emptyT:"Speak like the people you admire.",emptyP:"Paste a YouTube link, drop in a transcript, or start with a sample. Listen to a line, speak it, see exactly where you drift.",newSession:"New session",trySample:"Try a sample",playAll:"Play all",stop:"Stop",new:"New",hide:"Hide text",show:"Show text",listen:"Listen",loop:"Loop",after:"After",along:"Along",score:"Score",accuracy:"Accuracy",pace:"Pace",fluency:"Fluency",pOrig:"▶ Original",pMine:"▶ Mine",pAB:"▶ Original → Mine",retry:"Try again",transcript:"Transcript",tapSync:"Tap-sync",autoTime:"Auto-time",linesDone:"Lines shadowed",avgScore:"Average score",minutes:"Minutes",last14:"Last 14 days",vocab:"Saved words",export:"Export data",import:"Import data",pasteText:"Paste text",upload:"Upload",samples:"Samples",fetchT:"Load video + transcript",start:"Start",ytNote:"Shadowly tries to pull the captions automatically. If YouTube blocks it, paste the transcript (or use YouTube's Show transcript) and it attaches to the video.",txtNote:"Without a video, a natural English voice reads each sentence for you.",fileNote:"SRT, VTT or plain text. Add the video link in the YouTube tab if you want the video synced."},
 ar:{studio:"الاستوديو",home:"الرئيسية",eyebrow:"استوديو الشادوينج",heroP:"اختار فيديو حقيقي، قلّد المتكلم جملة جملة، وشوف قريب منه قد إيه. كل يوم أقرب شوية.",heroGo:"ابدأ اختيار النهارده",addOwn:"ضيف لينك بتاعك",hVideos:"فيديوهات",hChannels:"قنوات",hLines:"جمل اتدرّبت",library:"جلساتي",progress:"التقدم",goal:"النهارده",emptyT:"اتكلم زي اللي بتحب تتكلم زيهم.",emptyP:"حط لينك يوتيوب أو نص أو جرّب عينة. اسمع الجملة، قولها، وشوف بالظبط فين الغلط.",newSession:"جلسة جديدة",trySample:"جرّب عينة",playAll:"تشغيل الكل",stop:"إيقاف",new:"جديد",hide:"اخفي النص",show:"اظهر النص",listen:"اسمع",loop:"تكرار",after:"بعده",along:"معاه",score:"النتيجة",accuracy:"الدقة",pace:"السرعة",fluency:"الطلاقة",pOrig:"▶ الأصلي",pMine:"▶ صوتي",pAB:"▶ الأصلي ثم صوتي",retry:"حاول تاني",transcript:"النص",tapSync:"مزامنة بالضغط",autoTime:"توقيت تلقائي",linesDone:"جمل اتدرّبت",avgScore:"متوسط النتيجة",minutes:"دقائق",last14:"آخر ١٤ يوم",vocab:"كلمات محفوظة",export:"تصدير",import:"استيراد",pasteText:"الصق نص",upload:"رفع ملف",samples:"عينات",fetchT:"حمّل الفيديو والنص",start:"ابدأ",ytNote:"بيحاول يجيب الترجمة تلقائي. لو يوتيوب منع، الصق النص (أو من Show transcript) وهيتربط بالفيديو.",txtNote:"من غير فيديو، صوت إنجليزي طبيعي بيقرا كل جملة.",fileNote:"SRT أو VTT أو نص عادي. حط لينك الفيديو في تبويب YouTube لو عايز المزامنة."}};
+I.en.learn="Learn";I.ar.learn="تعلّم";I.en.heroLearn="Daily mission";I.ar.heroLearn="مهمة النهارده";
 let LANG=localStorage.getItem("shd_lang")||"en";
 const tr=k=>(I[LANG]&&I[LANG][k])||I.en[k]||k;
 function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;const v=tr(k);if(e.tagName==="BUTTON"||e.tagName==="SPAN"||e.tagName==="DIV"||e.tagName==="P"||e.tagName==="H2"||e.tagName==="B"||e.tagName==="A")e.textContent=v});$("#langBtn").textContent=LANG==="ar"?"EN":"ع";syncHideBtn()}
@@ -634,6 +710,11 @@ function endSync(){syncing=false;$("#syncBox").classList.remove("on");try{player
   saveSession();renderAll()}
 
 /* ---------- recording ---------- */
+const SRAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
+const _ua=navigator.userAgentData;const chromiumOnly=!!(_ua&&_ua.brands&&_ua.brands.some(b=>/Chromium/i.test(b.brand))&&!_ua.brands.some(b=>/Google Chrome|Microsoft Edge|Opera|Samsung/i.test(b.brand)));
+const srPref=()=>localStorage.getItem("shd_srpref")||"";
+const useLocal=()=>!!(window.STT&&STT.supported())&&(localStorage.getItem("shd_srmode")==="local"||!SRAPI||srPref()==="local"||(srPref()!=="ws"&&chromiumOnly));
+const localOK=()=>!!(window.STT&&STT.supported());
 let srDone=null,srErr="",srBase="",srRun=false;let stream=null,mr=null,chunks=[],ac=null,an=null,raf=null,sr=null,srText="",recT0=0,autoStop=null,heardSpeech=false,lastVoice=0,aborted=false;
 function setState(a,b){$("#recState").textContent=a;$("#recHint").textContent=b}
 async function getMic(){
@@ -668,14 +749,14 @@ function startRec(maxSec){
     if(rms>.035){heardSpeech=true;lastVoice=Date.now()}
     if(mode==="after"&&heardSpeech&&Date.now()-lastVoice>1700&&Date.now()-recT0>1200){stopRec();return}
     raf=requestAnimationFrame(loopM)};loopM();
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  srErr="";srBase="";srRun=false;srDone=null;
+  const SR=useLocal()?null:SRAPI;
+  srErr="";srBase="";srRun=false;srDone=null;if(useLocal()){srErr="local";try{STT.load().catch(()=>{})}catch{}}
   if(SR){try{
     srDone=new Promise(res=>{
       const mkSr=()=>{const r=new SR();r.lang="en-US";r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
         r.onstart=()=>{srRun=true};
         r.onresult=e=>{let t="";for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+" ";srText=(srBase+" "+t).trim();if(busy==="rec"){const h=$("#recHint");if(h)h.textContent=(LANG==="ar"?"سمعتك: ":"Hearing: ")+srText}};
-        r.onerror=e=>{if(e.error&&e.error!=="aborted"&&e.error!=="no-speech")srErr=e.error;if(e.error==="no-speech"&&!srErr)srErr="no-speech"};
+        r.onerror=e=>{if(/network|service-not-allowed/.test(e.error||"")&&localOK())try{localStorage.setItem("shd_srpref","local")}catch{}if(e.error&&e.error!=="aborted"&&e.error!=="no-speech")srErr=e.error;if(e.error==="no-speech"&&!srErr)srErr="no-speech"};
         r.onend=()=>{if(busy==="rec"&&!aborted&&!/not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(srErr)){srBase=srText;try{sr=mkSr();sr.start();return}catch{}}res()};
         return r};
       sr=mkSr();sr.start()});
@@ -700,9 +781,28 @@ async function onRecStop(){
   await new Promise(r=>setTimeout(r,150));try{sr&&sr.abort&&sr.abort()}catch{}sr=null;
   const blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});
   const l=S.lines[idx];if(l.rec)URL.revokeObjectURL(l.rec.url);
+  if(!srText.trim()&&localOK()&&(useLocal()||/network|service-not-allowed|language-not-supported/.test(srErr)))await localTranscribe(blob);
+  else if(srText.trim()&&SRAPI&&srPref()!=="local")try{localStorage.setItem("shd_srpref","ws")}catch{}
   const res=await analyse(blob,l);l.rec={blob,url:URL.createObjectURL(blob)};l.lastRes=res;
   record(res,l);busy=null;showResult(res);
 }
+
+/* ---------- local speech-to-text (Whisper in the browser) ---------- */
+function sttBar(on,f){const b=$("#sttBar");if(!b)return;b.classList.toggle("on",!!on);if(f!=null)b.firstElementChild.style.width=Math.round(f*100)+"%"}
+async function localTranscribe(blob){
+  const ar=LANG==="ar";let unsub=null;
+  try{
+    unsub=STT.onProgress(p=>{if(p.total>1e6&&p.loaded<p.total){const m=Math.round(p.loaded/1e6),t=Math.round(p.total/1e6);setState(ar?"بنزّل موديل الكلام (مرة واحدة)":"Downloading the speech model (one time)",(ar?"ده بيتحفظ في المتصفح ومش هتنزله تاني. ":"It is saved in your browser, so you only download it once. ")+m+" / ~"+t+" MB");sttBar(1,p.loaded/p.total)}});
+    setState(ar?"بجهّز الصوت...":"Preparing your audio…","");
+    const pcm=await STT.toPCM(blob);let mx=0;for(let i=0;i<pcm.length;i++){const v=Math.abs(pcm[i]);if(v>mx)mx=v}
+    if(mx<.01){srErr="local";return}
+    if(!STT.isReady()){setState(ar?"بحمّل الموديل...":"Loading the speech model…",ar?"أول مرة بتاخد وقت. المرات الجاية أسرع بكتير.":"The first time takes a while. After that it is much faster.");sttBar(1,.02)}
+    await STT.load();sttBar(0);setState(ar?"بكتب اللي قلته...":"Transcribing on your device…",ar?"من غير إنترنت ولا خدمة جوجل.":"No internet or Google service needed.");
+    const text=await STT.transcribe(pcm);srText=cleanLocal(text);srErr=srText?"":"local";
+  }catch(e){console.warn("local STT failed",e);srErr="local-failed"}
+  finally{if(unsub)unsub();sttBar(0)}
+}
+const cleanLocal=t=>String(t||"").replace(/\[[^\]]*\]|\([^)]*\)|\*[^*]*\*/g," ").replace(/\s+/g," ").trim();
 /* ---------- analysis ---------- */
 async function decode(blob){const ab=await blob.arrayBuffer();ac=ac||new (window.AudioContext||window.webkitAudioContext)();return await ac.decodeAudioData(ab)}
 function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
@@ -722,8 +822,8 @@ async function analyse(blob,l){
     total=buf.duration;const N=300,step=Math.floor(d.length/N);peaks=[];for(let i=0;i<N;i++){let mn=0,mxv=0;for(let k=0;k<step;k++){const v=d[i*step+k];if(v<mn)mn=v;if(v>mxv)mxv=v}peaks.push([mn,mxv])}
     peaks._first=first*.02;peaks._last=(last+1)*.02;
   }catch(e){}
-  const tw=norm(l.text);let acc=null,marks=null,said=srText,extra=[];const srOK=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
-  if(said){const sw=norm(said);marks=align(tw,sw);extra=sw.filter((w,k)=>!marks.ms[k]);const pts=marks.reduce((a,m)=>a+(m==="ok"?1:m==="close"?.7:0),0);acc=Math.round(pts/(tw.length+extra.length*.5)*100)}else if(srOK&&!/not-allowed|service-not-allowed|audio-capture|network|language-not-supported|start-failed/.test(srErr)){acc=0;marks=tw.map(()=>"miss")}
+  const tw=norm(l.text);let acc=null,marks=null,said=srText,extra=[];const srOK=!!(SRAPI||localOK());
+  if(said){const sw=norm(said);marks=align(tw,sw);extra=sw.filter((w,k)=>!marks.ms[k]);const pts=marks.reduce((a,m)=>a+(m==="ok"?1:m==="close"?.7:0),0);acc=Math.round(pts/(tw.length+extra.length*.5)*100)}else if(srOK&&!/not-allowed|service-not-allowed|audio-capture|network|language-not-supported|start-failed|local-failed/.test(srErr)){acc=0;marks=tw.map(()=>"miss")}
   const ref=hasTiming(l)?(l.end-l.start)/rate:tw.length/2.6/rate;
   let pace=null;if(speechDur>0){const r=speechDur/ref;pace=Math.round(clamp(100-Math.abs(1-r)*110,0,100));}
   const noSpeech=speechDur<.3;
@@ -731,7 +831,7 @@ async function analyse(blob,l){
   let score,heard=!!(said&&said.trim());
   if(noSpeech)score=0;
   else if(acc!=null){const q=(0.8+0.1*(pace??70)/100+0.1*(flu??70)/100);score=Math.round(clamp(acc*q,0,100))}
-  else if(srOK&&/not-allowed|service-not-allowed|audio-capture|network|language-not-supported|start-failed/.test(srErr)){score=Math.min(35,Math.round((pace??40)*.2+(flu??40)*.15))}
+  else if(srOK&&/not-allowed|service-not-allowed|audio-capture|network|language-not-supported|start-failed|local-failed/.test(srErr)){score=Math.min(35,Math.round((pace??40)*.2+(flu??40)*.15))}
   else if(srOK){score=Math.min(8,Math.round(((pace??0)+(flu??0))/30))} // recogniser heard nothing usable
   else score=Math.min(35,Math.round((pace??40)*.2+(flu??40)*.15)); // no recogniser: pace-only estimate, capped
   return{score,acc,pace,flu,extra,tw,marks,said,srOK,srErr:said?"":srErr,peaks,total,speechDur,ref,noSpeech,pauses};
@@ -754,7 +854,7 @@ function showResult(r,quiet){
   let n=0;const el=$("#scoreN");const go=()=>{n+=Math.max(1,Math.round((r.score-n)/6));if(n>r.score)n=r.score;el.textContent=n;if(n<r.score)requestAnimationFrame(go)};quiet?el.textContent=r.score:go();
   $("#mAcc").textContent=r.acc==null?"n/a":r.acc+"%";$("#mPace").textContent=r.pace==null?"-":r.pace+"%";$("#mFlu").textContent=r.flu==null?"-":r.flu+"%";
   if(r.marks)$("#lineText").innerHTML=wordsHTML(S.lines[idx].text,r.marks);
-  $("#said").innerHTML=r.noSpeech?"<b>"+(LANG==="ar"?"مسمعتش صوت. جرّب تاني وقرّب من الميكروفون.":"I couldn't hear you. Try again, a bit closer to the mic.")+"</b>":r.said?`<div class="cmp"><span>${LANG==="ar"?"المطلوب":"Target"}</span> ${esc(S.lines[idx].text)}</div><div class="cmp"><span>${LANG==="ar"?"سمعتك":"I heard"}</span> <b>${esc(r.said)}</b></div>`:(r.srOK?(/not-allowed|service-not-allowed/.test(r.srErr)?"Speech recognition is blocked. Allow the microphone for this site in Chrome (lock icon in the address bar), then try again. The score here is a pace-only estimate.":/network/.test(r.srErr)?"Speech recognition could not reach Chrome\u2019s online service. Check your internet and try again. The score here is a pace-only estimate.":/audio-capture|start-failed|language-not-supported/.test(r.srErr)?"The recogniser could not use the microphone (another app or tab may be holding it). Close other apps that use the mic and try again. The score here is a pace-only estimate.":(LANG==="ar"?"التعرف على الكلام مسمعش كلمات واضحة، فالدرجة قريبة من صفر. جرّب تاني بصوت أوضح وقرّب من الميكروفون.":"The mic recorded sound, but the recogniser did not catch any words, so the score is near zero. Try again, a little louder and closer to the mic.")):(LANG==="ar"?"متصفحك مبيدعمش التعرف على الكلام، فمفيش تقييم للكلمات. الدرجة تقدير للسرعة فقط. استخدم Chrome.":"Your browser has no speech recognition, so the words are not checked. The score is a pace-only estimate. Use Chrome."));
+  $("#said").innerHTML=r.noSpeech?"<b>"+(LANG==="ar"?"مسمعتش صوت. جرّب تاني وقرّب من الميكروفون.":"I couldn't hear you. Try again, a bit closer to the mic.")+"</b>":r.said?`<div class="cmp"><span>${LANG==="ar"?"المطلوب":"Target"}</span> ${esc(S.lines[idx].text)}</div><div class="cmp"><span>${LANG==="ar"?"سمعتك":"I heard"}</span> <b>${esc(r.said)}</b></div>`:(r.srOK?(/local-failed/.test(r.srErr)?(LANG==="ar"?"موديل الكلام المحلي مشتغلش. اتأكد إن الإنترنت شغال أول مرة (للتحميل) وحدّث الصفحة وجرّب تاني. الدرجة تقدير للسرعة فقط.":"The on-device speech model could not run. It needs internet once to download. Reload the page and try again. The score here is a pace-only estimate."):/not-allowed|service-not-allowed/.test(r.srErr)?"Speech recognition is blocked. Allow the microphone for this site in Chrome (lock icon in the address bar), then try again. The score here is a pace-only estimate.":/network/.test(r.srErr)?"Speech recognition could not reach Chrome\u2019s online service. Check your internet and try again. The score here is a pace-only estimate.":/audio-capture|start-failed|language-not-supported/.test(r.srErr)?"The recogniser could not use the microphone (another app or tab may be holding it). Close other apps that use the mic and try again. The score here is a pace-only estimate.":(LANG==="ar"?"التعرف على الكلام مسمعش كلمات واضحة، فالدرجة قريبة من صفر. جرّب تاني بصوت أوضح وقرّب من الميكروفون.":"The mic recorded sound, but the recogniser did not catch any words, so the score is near zero. Try again, a little louder and closer to the mic.")):(LANG==="ar"?"متصفحك مبيدعمش التعرف على الكلام، فمفيش تقييم للكلمات. الدرجة تقدير للسرعة فقط. استخدم Chrome.":"Your browser has no speech recognition, so the words are not checked. The score is a pace-only estimate. Use Chrome."));
   const tips=[];
   if(r.marks){const miss=S.lines[idx].text.split(/\s+/).filter((w,i)=>r.marks[i]==="miss").slice(0,4);if(miss.length)tips.push((LANG==="ar"?"ركّز على: ":"Work on: ")+miss.map(w=>`<b>${esc(w.replace(/[^\w']/g,""))}</b>`).join(", ")+(LANG==="ar"?" (اضغط على الكلمة تسمعها)":" (tap a word to hear it)"))}
   if(r.pace!=null&&r.speechDur>r.ref*1.25)tips.push(LANG==="ar"?"أبطأ من الأصل. جرّب تسرّع شوية وتربط الكلمات.":"You are slower than the original. Link the words and keep moving.");
@@ -878,8 +978,14 @@ function say(t,rt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtter
 function drill(w){let m=$("#drill");if(!m){m=document.createElement("div");m.id="drill";m.className="modal";document.body.appendChild(m);m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("on")})}
   m.innerHTML=`<div class="sheet" style="max-width:440px;text-align:center"><div class="lbl">${LANG==="ar"?"تدريب كلمة":"Word drill"}</div><h2 style="font-size:46px;margin:8px 0">${esc(w)}</h2><div class="row" style="justify-content:center"><button class="btn" id="d1">🐢 ${LANG==="ar"?"ببطء":"Slow"}</button><button class="btn" id="d2">🔊 ${LANG==="ar"?"عادي":"Normal"}</button><button class="btn pri" id="d3">🎤 ${LANG==="ar"?"قولها":"Say it"}</button></div><p id="dres" style="min-height:44px;margin:14px 0 0"></p><button class="btn sm" id="dx">✕</button></div>`;m.classList.add("on");
   $("#d1").onclick=()=>say(w,.4);$("#d2").onclick=()=>say(w,.9);$("#dx").onclick=()=>m.classList.remove("on");say(w,.45);
-  $("#d3").onclick=async()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("#dres").textContent=LANG==="ar"?"محتاج كروم":"Needs Chrome for checking.";return}
+  $("#d3").onclick=async()=>{if(useLocal()){drillLocal(w);return}const SR=SRAPI;if(!SR){$("#dres").textContent=LANG==="ar"?"محتاج كروم":"Needs Chrome for checking.";return}
     $("#dres").textContent="🎙 …";const r2=new SR();r2.lang="en-US";r2.maxAlternatives=3;r2.onresult=e=>{const heard=[...e.results[0]].map(a=>a.transcript.toLowerCase().trim());const ok=heard.some(h=>h.split(/\s+/).includes(w.toLowerCase()));$("#dres").innerHTML=ok?`<b style="color:var(--ok)">✓ ${LANG==="ar"?"تمام":"Clear"}</b>`:`<b style="color:var(--bad)">${LANG==="ar"?"سمعتك":"Heard"}: ${esc(heard[0]||"")}</b> · ${LANG==="ar"?"جرّب ببطء":"try the slow one first"}`};r2.onerror=()=>{$("#dres").textContent=LANG==="ar"?"مسمعتش، جرّب تاني":"Couldn't hear. Try again."};r2.onend=()=>{try{r2.abort()}catch{}};r2.start();setTimeout(()=>{try{r2.stop()}catch{}},3500)}}
+async function drillLocal(w){const el=$("#dres");el.textContent="🎙 …";let st=null;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];const r=new MediaRecorder(st);r.ondataavailable=e=>e.data.size&&ch.push(e.data);const done=new Promise(ok=>r.onstop=ok);r.start();await new Promise(ok=>setTimeout(ok,2800));r.stop();await done;st.getTracks().forEach(t=>t.stop());st=null;
+    el.textContent=STT.isReady()?(LANG==="ar"?"بفحص...":"Checking…"):(LANG==="ar"?"بحمّل الموديل (مرة واحدة)...":"Downloading the speech model (one time)…");
+    const pcm=await STT.toPCM(new Blob(ch,{type:r.mimeType}));const txt=cleanLocal(await STT.transcribe(pcm)).toLowerCase();const ok=norm(txt).includes(w.toLowerCase());
+    el.innerHTML=ok?`<b style="color:var(--ok)">✓ ${LANG==="ar"?"تمام":"Clear"}</b>`:`<b style="color:var(--bad)">${LANG==="ar"?"سمعتك":"Heard"}: ${esc(txt||"-")}</b> · ${LANG==="ar"?"جرّب ببطء":"try the slow one first"}`}
+  catch(e){if(st)st.getTracks().forEach(t=>t.stop());el.textContent=LANG==="ar"?"مقدرتش أسمع، جرّب تاني":"Couldn't check. Try again."}}
 /* anchors sync */
 function retime(){if(!S||!S.yt)return;let d=0;try{d=player.getDuration()}catch{}if(!d)d=S.dur||0;if(d)S.dur=d;const pos=[];let c=0;S.lines.forEach(l=>{pos.push(c);c+=l.text.length});const tot=Math.max(c,S.tc||0)||1;const r0=(d?d*.95:tot/14)/tot;
   const A=(S.anchors||[]).slice().sort((a,b)=>a.i-b.i);const off=S.off||0;
@@ -948,5 +1054,11 @@ if(sessions.length){/* keep empty state; resume lives in Library */}
 window.addEventListener("resize",()=>{if(S&&S.lines[idx]&&S.lines[idx].lastRes&&$("#result").classList.contains("on"))drawWave(S.lines[idx].lastRes)});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&player&&playerReady)try{player.pauseVideo()}catch{}});
 </script>
+<script src="data/learn.js"></script>
+<script src="data/resources.js"></script>
+<script src="data/learn-app.js"></script>
+<script src="data/stt.js"></script>
+<script src="data/stt-ui.js"></script>
+
 </body>
 </html>
