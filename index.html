@@ -277,6 +277,7 @@ main{position:relative;z-index:0}
 @media(max-width:620px){.toolbar.big{top:98px}.lvls{width:100%;justify-content:space-between}.lvls .fc{flex:1;padding:9px 6px}}
 .lvnote{font-size:12px;color:var(--tx3);flex:1 1 100%;margin:-4px 0 0 4px}
 .toolbar.big{position:static!important}
+.cmp{font-size:14.5px;margin:4px 0;color:var(--tx2)}.cmp span{display:inline-block;min-width:62px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}.cmp b{color:var(--tx)}
 </style>
 </head>
 <body>
@@ -303,7 +304,7 @@ main{position:relative;z-index:0}
       <div class="eyebrow"><i></i><span data-i="eyebrow">English shadowing studio</span></div>
       <h1 data-h1>Don't just listen.<br><em>Echo</em> it.</h1>
       <p data-i="heroP">Pick a real video, copy the speaker line by line, and see exactly how close you sound. Every day, a little closer.</p>
-      <div class="row"><button class="btn pri lg" id="heroStart"><span data-i="heroGo">Start today's pick</span></button><button class="btn lg" onclick="openImport('yt')"><span data-i="addOwn">Add your own link</span></button></div>
+      <div class="row"><button class="btn pri lg" id="heroStart"><span data-i="heroGo">Start today's pick</span></button></div>
       
       <div class="hstats"><div><b id="hVid">0</b><span data-i="hVideos">Videos</span></div><div><b id="hCh">0</b><span data-i="hChannels">Channels</span></div><div><b id="hLines">0</b><span data-i="hLines">Lines shadowed</span></div></div>
     </div></div>
@@ -316,7 +317,6 @@ main{position:relative;z-index:0}
     <h2 data-i="emptyT">Speak like the people you admire.</h2>
     <p data-i="emptyP">Paste a YouTube link, drop in a transcript, or start with a sample. Listen to a line, speak it, see exactly where you drift.</p>
     <div class="row" style="justify-content:center;margin-top:20px">
-      <button class="btn pri" onclick="openImport('yt')" data-i="newSession">New session</button>
       <button class="btn" onclick="openImport('samples')" data-i="trySample">Try a sample</button>
     </div>
   </div>
@@ -332,7 +332,6 @@ main{position:relative;z-index:0}
         <div class="srcbar">
           <div class="t"><b id="srcTitle">-</b><span id="srcSub">-</span></div>
           <button class="btn sm" id="playAllBtn"><span data-i="playAll">Play all</span></button>
-          <button class="btn sm" onclick="openImport('yt')"><span data-i="new">New</span></button>
         </div>
         <div class="focus">
           <div class="meta"><span class="lbl" id="lineNo">Line 1 / 1</span>
@@ -396,7 +395,7 @@ main{position:relative;z-index:0}
 </section>
 
 <section class="view" id="v-library">
-  <div class="row" style="justify-content:space-between;margin-bottom:16px"><h1 style="font-size:32px" data-i="library">Library</h1><button class="btn pri" onclick="openImport('yt')" data-i="newSession">New session</button></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:16px"><h1 style="font-size:32px" data-i="library">Library</h1></div>
   <div class="cards" id="libCards"></div>
 </section>
 
@@ -417,13 +416,7 @@ main{position:relative;z-index:0}
 <div class="modal" id="modal">
   <div class="sheet">
     <div class="row" style="justify-content:space-between"><h2 data-i="newSession">New session</h2><button class="ib" onclick="closeImport()">✕</button></div>
-    <div class="seg" style="margin:14px 0" id="impTabs"><button data-t="yt" class="on">YouTube</button><button data-t="text" data-i="pasteText">Paste text</button><button data-t="file" data-i="upload">Upload</button><button data-t="samples" data-i="samples">Samples</button></div>
-    <div id="imp-yt">
-      <input type="text" id="ytUrl" placeholder="https://www.youtube.com/watch?v=...">
-      <div class="row" style="margin-top:12px"><button class="btn pri" id="ytGo" data-i="fetchT">Load video + transcript</button></div>
-      <p class="note" id="ytNote" data-i="ytNote">Shadowly tries to pull the captions automatically. If YouTube blocks it, paste the transcript (Paste text tab, or YouTube's "Show transcript") and it attaches to the video.</p>
-      <textarea id="ytPaste" style="min-height:110px;margin-top:10px" placeholder="Optional: paste transcript here (timestamps like 0:12 are used if present)"></textarea>
-    </div>
+    <div class="seg" style="margin:14px 0" id="impTabs"><button data-t="text" class="on" data-i="pasteText">Paste text</button><button data-t="file" data-i="upload">Upload</button><button data-t="samples" data-i="samples">Samples</button></div>
     <div id="imp-text" style="display:none">
       <input type="text" id="txtTitle" placeholder="Title (optional)" style="margin-bottom:10px">
       <textarea id="txtBody" placeholder="Paste any English text, or a timestamped transcript, or SRT/VTT content."></textarea>
@@ -473,9 +466,9 @@ if(store.get("light",false))document.documentElement.classList.add("light");
 $("#langBtn").onclick=()=>{LANG=LANG==="en"?"ar":"en";localStorage.setItem("shd_lang",LANG);applyLang();if(S)renderAll()};
 
 /* ---------- import ---------- */
-function openImport(t){$("#modal").classList.add("on");impTab(t||"yt")}
+function openImport(t){$("#modal").classList.add("on");impTab(t||"samples")}
 function closeImport(){$("#modal").classList.remove("on")}
-function impTab(t){$$("#impTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));["yt","text","file","samples"].forEach(x=>$("#imp-"+x).style.display=x===t?"block":"none")}
+function impTab(t){$$("#impTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));["text","file","samples"].forEach(x=>$("#imp-"+x).style.display=x===t?"block":"none")}
 $$("#impTabs button").forEach(b=>b.onclick=()=>impTab(b.dataset.t));
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeImport()});
 
@@ -512,30 +505,6 @@ function parseTranscript(raw){
 function mergeShort(a){const o=[];a.forEach(x=>{const p=o[o.length-1];if(p&&(p.text.split(" ").length<4||!/[.!?…]$/.test(p.text))&&p.text.split(" ").length<22&&x.start!=null&&p.end!=null&&x.start-p.end<1.2){p.text+=" "+x.text;p.end=x.end}else o.push({...x})});return o}
 
 function ytId(u){const m=u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u.trim())?u.trim():null)}
-async function fetchT(url,ms=7000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw 0;return await r.text()}finally{clearTimeout(t)}}
-async function viaWatch(id){const px=[u=>"https://corsproxy.io/?"+encodeURIComponent(u),u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)];
-  for(const p of px){try{const html=await fetchT(p("https://www.youtube.com/watch?v="+id),9000);const m=html.match(/"captionTracks":(\[.*?\])/);if(!m)continue;const tr_=JSON.parse(m[1]);const t=tr_.find(x=>/^en/.test(x.languageCode)&&x.kind!=="asr")||tr_.find(x=>/^en/.test(x.languageCode))||tr_[0];if(!t)continue;const u=t.baseUrl.replace(/\\u0026/g,"&")+"&fmt=json3";const txt=await fetchT(p(u),9000);const j=JSON.parse(txt);const ev=(j.events||[]).filter(e=>e.segs);const out=ev.map(e=>({text:e.segs.map(s=>s.utf8).join("").replace(/\s+/g," ").trim(),start:e.tStartMs/1000,end:(e.tStartMs+(e.dDurationMs||2000))/1000})).filter(x=>x.text);if(out.length)return mergeShort(out)}catch(e){}}return null}
-function ytHelp(id){const b=$("#ytNote");b.style.color="var(--warn)";b.innerHTML=`<b>${LANG==="ar"?"يوتيوب منع الترجمة التلقائية. أسرع حل (30 ثانية):":"YouTube blocked automatic captions. Fastest fix (30 seconds):"}</b><br>1. <a href="https://youtu.be/${id}" target="_blank" rel="noopener" style="color:var(--ac)">${LANG==="ar"?"افتح الفيديو":"Open the video"}</a> → <i>… more</i> → <i>Show transcript</i>.<br>2. ${LANG==="ar"?"حدد كل النص وانسخه.":"Select all the text and copy it."}<br>3. <button class="btn sm pri" id="pasteClip">${LANG==="ar"?"الصق من الحافظة وابدأ":"Paste from clipboard and start"}</button>`;
-  $("#pasteClip").onclick=async()=>{try{const t=await navigator.clipboard.readText();if(!t||t.length<20)return toast("Clipboard is empty");$("#ytPaste").value=t;$("#ytGo").click()}catch{toast(LANG==="ar"?"الصق النص في الصندوق تحت":"Paste into the box below, then press load.");$("#ytPaste").focus()}}}
-
-async function tryCaptions(id){
-  const base=`https://www.youtube.com/api/timedtext?v=${id}&fmt=json3&lang=`;
-  const langs=["en","en-US","en-GB"];
-  const wrap=[u=>u,u=>"https://corsproxy.io/?"+encodeURIComponent(u),u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u)];
-  for(const l of langs)for(const w of wrap){try{const txt=await fetchT(w(base+l));if(!txt||txt.length<20)continue;const j=JSON.parse(txt);const ev=(j.events||[]).filter(e=>e.segs);const out=ev.map(e=>({text:e.segs.map(s=>s.utf8).join("").replace(/\s+/g," ").trim(),start:e.tStartMs/1000,end:(e.tStartMs+(e.dDurationMs||2000))/1000})).filter(x=>x.text);if(out.length)return mergeShort(out)}catch(e){}}
-  return null;
-}
-$("#ytGo").onclick=async()=>{
-  const id=ytId($("#ytUrl").value);if(!id){toast("That doesn't look like a YouTube link");return}
-  const btn=$("#ytGo");btn.disabled=true;btn.textContent="…";
-  let title="YouTube video",author="";
-  try{const j=JSON.parse(await fetchT("https://noembed.com/embed?url="+encodeURIComponent("https://www.youtube.com/watch?v="+id),5000));title=j.title||title;author=j.author_name||""}catch(e){}
-  let lines=null;const pasted=$("#ytPaste").value.trim();
-  if(pasted)lines=parseTranscript(pasted);else{lines=await tryCaptions(id);if(!lines||!lines.length)lines=await viaWatch(id)}
-  btn.disabled=false;btn.textContent=tr("fetchT");
-  if(!lines||!lines.length){ytHelp(id);return}
-  startSession({title,sub:author||"YouTube",yt:id,lines});
-};
 $("#txtGo").onclick=()=>{const t=$("#txtBody").value.trim();if(t.length<5){toast("Paste some text first");return}const lines=parseTranscript(t);startSession({title:$("#txtTitle").value.trim()||lines[0].text.slice(0,40)+"…",sub:"Text",lines})};
 $("#fileIn").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const lines=parseTranscript(String(r.result));if(!lines.length){toast("Empty file");return}startSession({title:f.name.replace(/\.\w+$/,""),sub:"File",lines})};r.readAsText(f)};
 
@@ -740,15 +709,18 @@ async function analyse(blob,l){
     total=buf.duration;const N=300,step=Math.floor(d.length/N);peaks=[];for(let i=0;i<N;i++){let mn=0,mxv=0;for(let k=0;k<step;k++){const v=d[i*step+k];if(v<mn)mn=v;if(v>mxv)mxv=v}peaks.push([mn,mxv])}
     peaks._first=first*.02;peaks._last=(last+1)*.02;
   }catch(e){}
-  const tw=norm(l.text);let acc=null,marks=null,said=srText,extra=[];
-  if(said){const sw=norm(said);marks=align(tw,sw);extra=sw.filter((w,k)=>!marks.ms[k]);const pts=marks.reduce((a,m)=>a+(m==="ok"?1:m==="close"?.7:0),0);acc=Math.round(pts/tw.length*100)}
+  const tw=norm(l.text);let acc=null,marks=null,said=srText,extra=[];const srOK=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  if(said){const sw=norm(said);marks=align(tw,sw);extra=sw.filter((w,k)=>!marks.ms[k]);const pts=marks.reduce((a,m)=>a+(m==="ok"?1:m==="close"?.7:0),0);acc=Math.round(pts/(tw.length+extra.length*.5)*100)}else if(srOK){acc=0;marks=tw.map(()=>"miss")}
   const ref=hasTiming(l)?(l.end-l.start)/rate:tw.length/2.6/rate;
   let pace=null;if(speechDur>0){const r=speechDur/ref;pace=Math.round(clamp(100-Math.abs(1-r)*110,0,100));}
   const noSpeech=speechDur<.3;
   let flu=null;if(speechDur>0){const ppw=pauses/Math.max(1,tw.length/6);flu=Math.round(clamp(100-ppw*28,35,100))}
-  let score;
-  if(noSpeech)score=0;else if(acc!=null)score=Math.round(acc*.65+(pace??70)*.2+(flu??70)*.15);else score=Math.round((pace??60)*.5+(flu??60)*.5);
-  return{score,acc,pace,flu,extra,tw,marks,said,peaks,total,speechDur,ref,noSpeech,pauses};
+  let score,heard=!!(said&&said.trim());
+  if(noSpeech)score=0;
+  else if(acc!=null){const q=(0.8+0.1*(pace??70)/100+0.1*(flu??70)/100);score=Math.round(clamp(acc*q,0,100))}
+  else if(srOK){score=Math.min(8,Math.round(((pace??0)+(flu??0))/30))} // recogniser heard nothing usable
+  else score=Math.min(35,Math.round((pace??40)*.2+(flu??40)*.15)); // no recogniser: pace-only estimate, capped
+  return{score,acc,pace,flu,extra,tw,marks,said,srOK,peaks,total,speechDur,ref,noSpeech,pauses};
 }
 function record(res,l){
   const first=l.best==null;if(l.best==null||res.score>l.best)l.best=res.score;
@@ -768,7 +740,7 @@ function showResult(r,quiet){
   let n=0;const el=$("#scoreN");const go=()=>{n+=Math.max(1,Math.round((r.score-n)/6));if(n>r.score)n=r.score;el.textContent=n;if(n<r.score)requestAnimationFrame(go)};quiet?el.textContent=r.score:go();
   $("#mAcc").textContent=r.acc==null?"n/a":r.acc+"%";$("#mPace").textContent=r.pace==null?"-":r.pace+"%";$("#mFlu").textContent=r.flu==null?"-":r.flu+"%";
   if(r.marks)$("#lineText").innerHTML=wordsHTML(S.lines[idx].text,r.marks);
-  $("#said").innerHTML=r.noSpeech?"<b>"+(LANG==="ar"?"مسمعتش صوت. جرّب تاني وقرّب من الميكروفون.":"I couldn't hear you. Try again, a bit closer to the mic.")+"</b>":r.said?`${LANG==="ar"?"سمعتك تقول":"I heard"}: <b>${esc(r.said)}</b>`:(LANG==="ar"?"متصفحك مبيدعمش التعرف على الكلام، فالتقييم على السرعة والطلاقة بس. Chrome أفضل.":"Your browser has no speech recognition, so the score uses pace and fluency only. Chrome works best.");
+  $("#said").innerHTML=r.noSpeech?"<b>"+(LANG==="ar"?"مسمعتش صوت. جرّب تاني وقرّب من الميكروفون.":"I couldn't hear you. Try again, a bit closer to the mic.")+"</b>":r.said?`<div class="cmp"><span>${LANG==="ar"?"المطلوب":"Target"}</span> ${esc(S.lines[idx].text)}</div><div class="cmp"><span>${LANG==="ar"?"سمعتك":"I heard"}</span> <b>${esc(r.said)}</b></div>`:(r.srOK?(LANG==="ar"?"التعرف على الكلام مسمعش كلمات واضحة، فالدرجة قريبة من صفر. جرّب تاني بصوت أوضح.":"The recogniser did not catch any words from this take, so the score is near zero. Try again, louder and clearer."):(LANG==="ar"?"متصفحك مبيدعمش التعرف على الكلام، فمفيش تقييم للكلمات. الدرجة تقدير للسرعة فقط. استخدم Chrome.":"Your browser has no speech recognition, so the words are not checked. The score is a pace-only estimate. Use Chrome."));
   const tips=[];
   if(r.marks){const miss=S.lines[idx].text.split(/\s+/).filter((w,i)=>r.marks[i]==="miss").slice(0,4);if(miss.length)tips.push((LANG==="ar"?"ركّز على: ":"Work on: ")+miss.map(w=>`<b>${esc(w.replace(/[^\w']/g,""))}</b>`).join(", ")+(LANG==="ar"?" (اضغط على الكلمة تسمعها)":" (tap a word to hear it)"))}
   if(r.pace!=null&&r.speechDur>r.ref*1.25)tips.push(LANG==="ar"?"أبطأ من الأصل. جرّب تسرّع شوية وتربط الكلمات.":"You are slower than the original. Link the words and keep moving.");
@@ -777,7 +749,7 @@ function showResult(r,quiet){
   if(!tips.length&&!r.noSpeech)tips.push(LANG==="ar"?"ممتاز. انقل للجملة اللي بعدها.":"Clean. Move to the next line.");
   $("#tip").innerHTML=tips.join("<br>");$("#tip").style.display=tips.length?"block":"none";
   renderWhy(r);drawWave(r);if(!quiet&&r.score>=80)setTimeout(burst,500);
-  setState(r.noSpeech?"No audio":(r.score>=80?"Strong take":r.score>=55?"Getting there":"Keep going"),r.noSpeech?"":"Best for this line: "+S.lines[idx].best);
+  setState(r.noSpeech?"No audio":(r.score>=80?"Strong take":r.score>=55?"Getting there":"Keep going"),r.noSpeech?"":(S.lines[idx].best!=null?"Best for this line: "+S.lines[idx].best:""));
 }
 function drawWave(r){
   const cv=$("#wave"),dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);g.clearRect(0,0,w,h);
@@ -879,7 +851,7 @@ function renderWhy(r){const el=$("#why");if(!el)return;if(r.noSpeech){el.innerHT
   const L=[];if(r.acc!=null)L.push([Math.round((100-r.acc)*.65),r.marks?`${miss.length} word${miss.length===1?"":"s"} not heard${close.length?`, ${close.length} unclear`:""}${r.extra&&r.extra.length?`, ${r.extra.length} extra`:""}`:""]);
   if(r.pace!=null){const rt=r.speechDur/r.ref;L.push([Math.round((100-r.pace)*.2),rt>1.1?`you took ${r.speechDur.toFixed(1)}s vs ${r.ref.toFixed(1)}s (${Math.round((rt-1)*100)}% slower)`:rt<.9?`you took ${r.speechDur.toFixed(1)}s vs ${r.ref.toFixed(1)}s (${Math.round((1-rt)*100)}% faster)`:"pace matched"])}
   if(r.flu!=null)L.push([Math.round((100-r.flu)*.15),r.pauses?`${r.pauses} pause${r.pauses>1?"s":""} inside the sentence`:"smooth, no stops"]);
-  let h=L.filter(x=>x[1]).sort((a,b)=>b[0]-a[0]).map(x=>`<div class="lossrow"><b>${x[0]>0?"−"+x[0]:"✓"}</b><span>${x[1]}</span></div>`).join("");
+  let h=L.filter(x=>x[1]).sort((a,b)=>b[0]-a[0]).map(x=>`<div class="lossrow"><b${x[0]>0?"":' style="color:var(--ok)"'}>${x[0]>0?"−"+x[0]:"✓"}</b><span>${x[1]}</span></div>`).join("");
   const tags=[...miss.map(w=>`<button class="wchip miss" data-w="${esc(w)}">${esc(w)}</button>`),...close.map(w=>`<button class="wchip close" data-w="${esc(w)}">${esc(w)}</button>`)].join("");
   const extra=r.extra&&r.extra.length?`<div class="xtra">${LANG==="ar"?"كلمات زيادة قلتها":"Extra words you said"}: <i>${esc(r.extra.join(" "))}</i></div>`:"";
   el.innerHTML=`<div class="lbl" style="margin:14px 0 6px">${LANG==="ar"?"إيه اللي نزّل نتيجتك":"What cost you points"}</div>${h}${tags?`<div class="lbl" style="margin:12px 0 6px">${LANG==="ar"?"ما اتسمعتش (دوس تتدرب ببطء)":"Missed or unclear: tap to practise slowly"}</div><div class="wchips">${tags}</div>`:""}${extra}`;
@@ -910,7 +882,6 @@ function calcLv(){if(!LIB.length||LIB[0].cf)return;const sc=LIB.map(v=>{const t=
 LIB.forEach((v,i)=>{const m=v.t.match(/\b([ABC][12])\s*(?:[-–—\/]|to)\s*([ABC][12])\b/i)||v.t.match(/\b([ABC][12])\b/i);let a,b,est=false;if(m){a=CEF.indexOf(m[1].toUpperCase());b=m[2]?CEF.indexOf(m[2].toUpperCase()):a;if(b<a)[a,b]=[b,a]}else{est=true;a=b=cut.filter(c=>sc[i]>c).length}v.cf=[a,b];v.cest=est;v.lx=est?"~"+CEF[a]:(a===b?CEF[a]:CEF[a]+"–"+CEF[b])})}
 function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
 function vcard(v,k){const best=(sessions.find(s=>s.yt===v.id)||{lines:[]}).lines;const done=best.filter(l=>l.best!=null).length;return `<button class="vc rv" data-id="${v.id}" style="--h:${hue(v.ch)};transition-delay:${(k%6)*60}ms"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.remove()"><span class="lv">${v.lx||v.lv}</span><span class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div><div class="bd"><small>${esc(v.tp)} · ${v.l.length} lines</small><b>${esc(v.t)}</b>${done?`<div class="bar"><i style="width:${done/v.l.length*100}%"></i></div>`:""}</div></button>`}
-function addCard(){return `<button class="vc add rv" onclick="openImport('yt')"><div><div class="plus">+</div><b>${tr("addOwn")}</b><span style="font-size:13px">YouTube · text · SRT</span></div></button>`}
 function renderHome(){
   CH=[...new Set(LIB.map(v=>v.ch))];calcLv();
   $("#hVid").textContent=LIB.length;$("#hCh").textContent=CH.length;$("#hLines").textContent=stats.lines;
@@ -924,10 +895,10 @@ function renderHome(){
   const recent=sessions.filter(s=>s.yt||true).slice(0,8);
   if(q||fch!=="All"||flv!=="All"){
     const m=LIB.filter(v=>(fch==="All"||v.ch===fch)&&(flv==="All"||(CEF.indexOf(flv)>=v.cf[0]&&CEF.indexOf(flv)<=v.cf[1]))&&(!q||(v.t+v.ch+v.tp+v.lv).toLowerCase().includes(q)));
-    h=`<div class="grid-s">${m.map(vcard).join("")||'<p style="color:var(--tx3)">No matches.</p>'}${addCard()}</div>`;
+    h=`<div class="grid-s">${m.map(vcard).join("")||'<p style="color:var(--tx3)">No matches.</p>'}</div>`;
   }else{
     if(recent.length)h+=`<div class="rail"><div class="rail-h"><h2>${LANG==="ar"?"كمّل من هنا":"Continue"}</h2></div><div class="row-s">${recent.map(s=>{const v=LIB.find(x=>x.id===s.yt);const done=s.lines.filter(l=>l.best!=null).length;return `<button class="vc rv" data-sess="${s.id}" style="--h:${hue(s.title)}"><div class="th">${s.yt?`<img loading="lazy" src="https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg" alt="" onerror="this.remove()">`:""}<span class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div><div class="bd"><small>${esc(s.sub||"")} · ${done}/${s.lines.length}</small><b>${esc(s.title)}</b><div class="bar"><i style="width:${done/s.lines.length*100}%"></i></div></div></button>`}).join("")}</div></div>`;
-    let k=0;CH.forEach(c=>{const vs=LIB.filter(v=>v.ch===c);h+=`<div class="rail rv"><div class="rail-h"><h2>${esc(c)}</h2><span>${vs.length} videos</span></div><div class="row-s">${vs.map(v=>vcard(v,k++)).join("")}${c===CH[0]?addCard():""}</div></div>`});
+    let k=0;CH.forEach(c=>{const vs=LIB.filter(v=>v.ch===c);h+=`<div class="rail rv"><div class="rail-h"><h2>${esc(c)}</h2><span>${vs.length} videos</span></div><div class="row-s">${vs.map(v=>vcard(v,k++)).join("")}</div></div>`});
   }
   R.innerHTML=h;
   $$("#rails [data-id]").forEach(b=>b.onclick=()=>openLib(b.dataset.id));
