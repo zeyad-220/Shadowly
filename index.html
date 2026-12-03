@@ -339,7 +339,7 @@ main{position:relative;z-index:0}
             <div class="row" style="gap:6px"><button class="btn sm ghost" id="hideBtn"><span data-i="hide">Hide text</span><span class="kbd">H</span></button></div></div>
           <div class="line" id="lineText" dir="ltr"></div><div class="cd" id="cd"></div>
           <div class="sync" id="syncBox"></div>
-          <div class="estbar" id="estBar" style="display:none"><b>Timing is estimated.</b> Press Listen. If the video says something else, play to where the speaker really starts this line and tap "Line starts here". The next lines re-align.</div><div class="ctrl" id="timeRow" style="margin-top:10px"><span class="lbl" style="margin-inline-end:4px">Timing</span>
+          <div class="estbar" id="estBar" style="display:none"><b>Timing is estimated for this video.</b> Press Listen. If the video says something else, play to where the speaker really starts this line and tap "Line starts here". The next lines re-align.</div><div class="ctrl" id="timeRow" style="margin-top:10px"><span class="lbl" style="margin-inline-end:4px">Timing</span>
             <button class="btn sm pri" id="tHere">⏱ Line starts here</button><label class="offl">Offset <input type="range" id="offR" min="-20" max="20" step="0.1" value="0"><b id="offV">0s</b></label><button class="btn sm" id="anchClr">Reset timing</button><button class="btn sm" id="tm">Start −0.3s</button><button class="btn sm" id="tp">Start +0.3s</button><button class="btn sm" id="tem">End −0.3s</button><button class="btn sm" id="tep">End +0.3s</button>
             <button class="btn sm on" id="gapBtn">Fill gaps</button><button class="btn sm pri" id="chkBtn" style="display:none">Check</button></div>
           <div class="ctrl">
@@ -466,7 +466,7 @@ let player=null,playerReady=false,tick=null,tts=null;
 
 /* ---------- tabs ---------- */
 document.addEventListener("click",e=>{if(e.target.closest("#logoBtn")){$(`.tab[data-v=home]`).click();scrollTo({top:0,behavior:"smooth"})}});
-$$(".tab").forEach(b=>b.onclick=()=>{if(b.dataset.v!=="studio"){try{if(busy==="rec"||busy==="wait")stopRec(true);releaseMic()}catch{}}$$(".tab").forEach(x=>x.classList.toggle("on",x===b));if(b.dataset.v==="home"){setTimeout(()=>{try{renderHome();$$("#v-home .rv").forEach(e=>e.classList.add("in"));const m=$("#marq");m.style.animation="none";void m.offsetWidth;m.style.animation=""}catch{}},0)}$$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));if(b.dataset.v==="library")renderLib();if(b.dataset.v==="home")renderHome();if(b.dataset.v==="progress")renderProgress()});
+$$(".tab").forEach(b=>b.onclick=()=>{if(b.dataset.v!=="studio"){hardStop();try{if(busy==="rec"||busy==="wait")stopRec(true);releaseMic()}catch{}}$$(".tab").forEach(x=>x.classList.toggle("on",x===b));if(b.dataset.v==="home"){setTimeout(()=>{try{renderHome();$$("#v-home .rv").forEach(e=>e.classList.add("in"));const m=$("#marq");m.style.animation="none";void m.offsetWidth;m.style.animation=""}catch{}},0)}$$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));if(b.dataset.v==="library")renderLib();if(b.dataset.v==="home")renderHome();if(b.dataset.v==="progress")renderProgress()});
 function goTab(n){$(`.tab[data-v=${n}]`).click()}
 $("#themeBtn").onclick=()=>{const l=document.documentElement.classList.toggle("light");store.set("light",l)};
 if(store.get("light",false))document.documentElement.classList.add("light");
@@ -587,7 +587,7 @@ $("#hideBtn").onclick=()=>{hidden=!hidden;applyHide()};
 function loadYT(id){ytBad=false;{const o=document.getElementById("ytfail");if(o)o.remove()}
   const make=()=>{
     if(player&&player.loadVideoById){player.cueVideoById(id);autoWait();return}
-    const opts={videoId:id,playerVars:{playsinline:1,rel:0,modestbranding:1,controls:1,cc_load_policy:0,iv_load_policy:3,disablekb:0},events:{onReady:()=>{playerReady=true;autoWait()},onError:e=>ytFail(e.data)}};
+    const opts={videoId:id,playerVars:{playsinline:1,rel:0,modestbranding:1,controls:1,cc_load_policy:0,iv_load_policy:3,disablekb:0},events:{onReady:()=>{playerReady=true;autoWait()},onError:e=>ytFail(e.data),onStateChange:e=>{if(e.data===1&&!inStudio()){try{player.pauseVideo()}catch{}}}}};
     if(location.protocol.startsWith("http"))opts.playerVars.origin=location.origin;
     player=new YT.Player("yt",opts);
   };
@@ -608,7 +608,11 @@ function speak(text,r,done,boundary){
   if(boundary)u.onboundary=boundary;tts=u;speechSynthesis.speak(u);
 }
 speechSynthesis&&(speechSynthesis.onvoiceschanged=()=>{});
-function stopAll(keepRec){clearKara();
+let TMS=[];function tmo(f,ms){const id=setTimeout(()=>{TMS=TMS.filter(x=>x!==id);f()},ms);TMS.push(id);return id}
+function clearTmo(){TMS.forEach(clearTimeout);TMS=[]}
+function inStudio(){const v=document.getElementById("v-studio");return !!(v&&v.classList.contains("on"))}
+function hardStop(){try{clearTmo();playAllMode=false;stopAll();busy=busy==="rec"||busy==="wait"?busy:null;if(player&&playerReady){try{player.pauseVideo()}catch{}try{player.stopVideo()}catch{}}clearcd&&clearcd()}catch{}}
+function stopAll(keepRec){clearKara();clearTmo();playAllMode=false;
   clearInterval(tick);tick=null;playAll=false;$("#playAllBtn").firstElementChild.textContent=tr("playAll");
   try{speechSynthesis.cancel()}catch{}$("#ttsface").classList.remove("speaking");
   if(player&&playerReady)try{player.pauseVideo()}catch{}
@@ -626,14 +630,14 @@ var playLine=function(i,done){
 }
 var _end1;function listen(){
   stopAll();busy="play";$("#listenBtn").classList.add("on");
-  const run=()=>playLine(idx,()=>{busy=null;$("#listenBtn").classList.remove("on");if(loop&&!playAllMode)setTimeout(()=>{if(!busy)listen()},350)});run();
+  const run=()=>playLine(idx,()=>{busy=null;$("#listenBtn").classList.remove("on");if(loop&&!playAllMode)tmo(()=>{if(!busy&&inStudio())listen()},350)});run();
 }
 let playAllMode=false;
 $("#listenBtn").onclick=()=>{if(busy==="play"){stopAll();busy=null;$("#listenBtn").classList.remove("on")}else listen()};
 $("#playAllBtn").onclick=()=>{
   if(playAllMode){playAllMode=false;stopAll();busy=null;return}
   stopAll();playAllMode=true;$("#playAllBtn").firstElementChild.textContent=tr("stop");
-  const step=()=>{if(!playAllMode)return;playLine(idx,()=>{if(!playAllMode)return;if(idx<S.lines.length-1){showLineKeep(idx+1);setTimeout(step,200)}else{playAllMode=false;$("#playAllBtn").firstElementChild.textContent=tr("playAll")}})};
+  const step=()=>{if(!playAllMode)return;playLine(idx,()=>{if(!playAllMode)return;if(idx<S.lines.length-1){showLineKeep(idx+1);tmo(step,200)}else{playAllMode=false;$("#playAllBtn").firstElementChild.textContent=tr("playAll")}})};
   step();
 };
 function showLineKeep(i){idx=i;const l=S.lines[idx];$("#lineText").innerHTML=wordsHTML(l.text);$("#lineNo").textContent=`Line ${idx+1} / ${S.lines.length}`;$("#progBar").style.width=((idx+1)/S.lines.length*100)+"%";$$(".ti").forEach(e=>e.classList.toggle("on",+e.dataset.i===idx));const a=$(".ti.on");if(a)a.scrollIntoView({block:"nearest",behavior:"smooth"});hideResult();applyHide()}
@@ -788,7 +792,7 @@ let audioEl=new Audio();
 $("#pMine").onclick=()=>playMine();
 function playMine(done){const l=S.lines[idx];if(!l.rec)return;stopAll(true);audioEl.src=l.rec.url;audioEl.playbackRate=1;audioEl.onended=()=>done&&done();audioEl.play()}
 $("#pOrig").onclick=()=>{stopAll(true);playLine(idx)};
-$("#pAB").onclick=()=>{stopAll(true);playLine(idx,()=>setTimeout(()=>playMine(),350))};
+$("#pAB").onclick=()=>{stopAll(true);playLine(idx,()=>tmo(()=>playMine(),350))};
 $("#retryBtn").onclick=()=>beginAttempt();
 $("#dlBtn").onclick=()=>{const l=S.lines[idx];if(!l.rec)return;const a=document.createElement("a");a.href=l.rec.url;a.download=`shadowly-line-${idx+1}.${(l.rec.blob.type.includes("mp4")?"m4a":"webm")}`;a.click()};
 
@@ -930,7 +934,8 @@ function renderHome(){
   revealObs();
 }
 function openSaved(s){stopAll();S={...s,lines:s.lines.map(l=>({...l,rec:null}))};idx=Math.max(0,S.lines.findIndex(l=>l.best==null));if(idx<0)idx=0;goTab("studio");renderAll();if(S.yt)loadYT(S.yt)}
-function openLib(id){const v=LIB.find(x=>x.id===id);const prev=sessions.find(s=>s.yt===id);if(prev){openSaved(prev);return}startSession({title:v.t,sub:v.ch,yt:v.id,lines:v.l.map(t=>({text:t})),needsTime:true,tc:v.tc})}
+function openLib(id){const v=LIB.find(x=>x.id===id);const prev=sessions.find(s=>s.yt===id);if(prev){openSaved(prev);return}if(v.s&&v.s.length===v.l.length){const n=v.l.length;startSession({title:v.t,sub:v.ch,yt:v.id,lines:v.l.map((t,i)=>{const st=v.s[i];let en=i+1<n?v.s[i+1]-0.05:Math.min((v.d||st+8),st+9);if(en-st>14)en=st+14;if(en-st<0.8)en=st+0.8;return{text:t,start:st,end:en}}),needsTime:false,tc:v.tc});if(S)S.est=false;return}
+  startSession({title:v.t,sub:v.ch,yt:v.id,lines:v.l.map(t=>({text:t})),needsTime:true,tc:v.tc})}
 let io;function revealObs(){if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});$$(".rv").forEach(e=>io.observe(e))}
 $("#search").oninput=e=>{q=e.target.value.trim().toLowerCase();renderHome()};
 $("#heroStart").onclick=()=>{if(!LIB.length)return toast("Library is still loading");const d=Math.floor(Date.now()/864e5);openLib(LIB[d%LIB.length].id)};
@@ -950,6 +955,7 @@ renderHome();
 applyLang();updateTop();
 if(sessions.length){/* keep empty state; resume lives in Library */}
 window.addEventListener("resize",()=>{if(S&&S.lines[idx]&&S.lines[idx].lastRes&&$("#result").classList.contains("on"))drawWave(S.lines[idx].lastRes)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&player&&playerReady)try{player.pauseVideo()}catch{}});
 </script>
 </body>
 </html>
