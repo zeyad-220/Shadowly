@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+/* Shadowly guard: never a blank page. Names missing files and shows script errors. */
+window.__shd={req:{},err:[],v:"10"};
+window.shdMark=function(f,ok){__shd.req[f]=!!ok;shdBanner()};
+function shdBanner(){var miss=Object.keys(__shd.req).filter(function(k){return !__shd.req[k]});var er=__shd.err;
+  if(!document.body)return;var b=document.getElementById("shdErr");if(!miss.length&&!er.length){if(b)b.remove();return}
+  if(__shd.dismissed&&__shd.dismissed===miss.join()+er.join())return;
+  if(!b){b=document.createElement("div");b.id="shdErr";document.body.appendChild(b)}
+  b.innerHTML='<button type="button" aria-label="Close" onclick="__shd.dismissed=this.parentNode.dataset.k;this.parentNode.remove()">\u2715</button>'+
+   (miss.length?'<b>Some site files are missing from your data folder:</b> '+miss.join(", ")+'. Upload them next to index.html (data/ folder) and hard-refresh.<br>':'')+
+   (er.length?'<b>Script error:</b> '+er.slice(-2).join(" | "):'');b.dataset.k=miss.join()+er.join()}
+window.addEventListener("error",function(e){if(e.target&&e.target!==window)return;__shd.err.push(String(e.message||"error").slice(0,160)+(e.filename?" ("+e.filename.split("/").pop()+":"+e.lineno+")":""));shdBanner()});
+window.addEventListener("unhandledrejection",function(e){__shd.err.push(String(e.reason&&e.reason.message||e.reason).slice(0,160));shdBanner()});
+document.addEventListener("DOMContentLoaded",shdBanner);
+</script>
+<style>#shdErr{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#3a1d18;color:#ffd9d0;border:1px solid #8a3b2e;border-radius:12px;padding:12px 40px 12px 14px;font:13.5px/1.5 system-ui,sans-serif}#shdErr button{position:absolute;right:10px;top:8px;color:inherit;background:none;border:0;font-size:16px;cursor:pointer}</style>
 <title>Shadowly · English shadowing studio</title>
 <style>
 :root{
@@ -385,7 +401,7 @@ main{position:relative;z-index:0}
   <div id="rails"></div>
 </section>
 
-<section class="view" id="v-learn"><div id="lrnRoot"></div></section>
+<section class="view" id="v-learn"><div id="lrnRoot"><div class="card pad" style="max-width:640px"><h2 style="font-size:26px;margin-bottom:8px">Learn is not loaded</h2><p style="color:var(--tx2)">The Learn section needs these files in your <b>data</b> folder next to index.html: <b>data/learn.js</b>, <b>data/learn-app.js</b>, <b>data/resources.js</b>. If they are already there, hard-refresh (Ctrl+Shift+R). Details are in Progress, Site files.</p></div></div></section>
 
 <section class="view" id="v-studio">
   <div class="empty" id="emptyState">
@@ -854,7 +870,7 @@ function showResult(r,quiet){
   let n=0;const el=$("#scoreN");const go=()=>{n+=Math.max(1,Math.round((r.score-n)/6));if(n>r.score)n=r.score;el.textContent=n;if(n<r.score)requestAnimationFrame(go)};quiet?el.textContent=r.score:go();
   $("#mAcc").textContent=r.acc==null?"n/a":r.acc+"%";$("#mPace").textContent=r.pace==null?"-":r.pace+"%";$("#mFlu").textContent=r.flu==null?"-":r.flu+"%";
   if(r.marks)$("#lineText").innerHTML=wordsHTML(S.lines[idx].text,r.marks);
-  $("#said").innerHTML=r.noSpeech?"<b>"+(LANG==="ar"?"مسمعتش صوت. جرّب تاني وقرّب من الميكروفون.":"I couldn't hear you. Try again, a bit closer to the mic.")+"</b>":r.said?`<div class="cmp"><span>${LANG==="ar"?"المطلوب":"Target"}</span> ${esc(S.lines[idx].text)}</div><div class="cmp"><span>${LANG==="ar"?"سمعتك":"I heard"}</span> <b>${esc(r.said)}</b></div>`:(r.srOK?(/local-failed/.test(r.srErr)?(LANG==="ar"?"موديل الكلام المحلي مشتغلش. اتأكد إن الإنترنت شغال أول مرة (للتحميل) وحدّث الصفحة وجرّب تاني. الدرجة تقدير للسرعة فقط.":"The on-device speech model could not run. It needs internet once to download. Reload the page and try again. The score here is a pace-only estimate."):/not-allowed|service-not-allowed/.test(r.srErr)?"Speech recognition is blocked. Allow the microphone for this site in Chrome (lock icon in the address bar), then try again. The score here is a pace-only estimate.":/network/.test(r.srErr)?"Speech recognition could not reach Chrome\u2019s online service. Check your internet and try again. The score here is a pace-only estimate.":/audio-capture|start-failed|language-not-supported/.test(r.srErr)?"The recogniser could not use the microphone (another app or tab may be holding it). Close other apps that use the mic and try again. The score here is a pace-only estimate.":(LANG==="ar"?"التعرف على الكلام مسمعش كلمات واضحة، فالدرجة قريبة من صفر. جرّب تاني بصوت أوضح وقرّب من الميكروفون.":"The mic recorded sound, but the recogniser did not catch any words, so the score is near zero. Try again, a little louder and closer to the mic.")):(LANG==="ar"?"متصفحك مبيدعمش التعرف على الكلام، فمفيش تقييم للكلمات. الدرجة تقدير للسرعة فقط. استخدم Chrome.":"Your browser has no speech recognition, so the words are not checked. The score is a pace-only estimate. Use Chrome."));
+  $("#said").innerHTML=r.noSpeech?"<b>"+(LANG==="ar"?"مسمعتش صوت. جرّب تاني وقرّب من الميكروفون.":"I couldn't hear you. Try again, a bit closer to the mic.")+"</b>":r.said?`<div class="cmp"><span>${LANG==="ar"?"المطلوب":"Target"}</span> ${esc(S.lines[idx].text)}</div><div class="cmp"><span>${LANG==="ar"?"سمعتك":"I heard"}</span> <b>${esc(r.said)}</b></div>`:(r.srOK?(/local-failed/.test(r.srErr)?(LANG==="ar"?"موديل الكلام المحلي مشتغلش. اتأكد إن الإنترنت شغال أول مرة (للتحميل) وحدّث الصفحة وجرّب تاني. الدرجة تقدير للسرعة فقط.":"The on-device speech model could not run. It needs internet once to download. Reload the page and try again. The score here is a pace-only estimate."):/not-allowed|service-not-allowed/.test(r.srErr)?"Speech recognition is blocked. Allow the microphone for this site in Chrome (lock icon in the address bar), then try again. The score here is a pace-only estimate.":/network/.test(r.srErr)?"Speech recognition could not reach Chrome\u2019s online service. Check your internet and try again. The score here is a pace-only estimate."+(window.STT?"":" The on-device fallback is missing: upload data/stt.js and data/stt-ui.js."):/audio-capture|start-failed|language-not-supported/.test(r.srErr)?"The recogniser could not use the microphone (another app or tab may be holding it). Close other apps that use the mic and try again. The score here is a pace-only estimate.":(LANG==="ar"?"التعرف على الكلام مسمعش كلمات واضحة، فالدرجة قريبة من صفر. جرّب تاني بصوت أوضح وقرّب من الميكروفون.":"The mic recorded sound, but the recogniser did not catch any words, so the score is near zero. Try again, a little louder and closer to the mic.")):(LANG==="ar"?"متصفحك مبيدعمش التعرف على الكلام، فمفيش تقييم للكلمات. الدرجة تقدير للسرعة فقط. استخدم Chrome.":"Your browser has no speech recognition, so the words are not checked. The score is a pace-only estimate. Use Chrome."));
   const tips=[];
   if(r.marks){const miss=S.lines[idx].text.split(/\s+/).filter((w,i)=>r.marks[i]==="miss").slice(0,4);if(miss.length)tips.push((LANG==="ar"?"ركّز على: ":"Work on: ")+miss.map(w=>`<b>${esc(w.replace(/[^\w']/g,""))}</b>`).join(", ")+(LANG==="ar"?" (اضغط على الكلمة تسمعها)":" (tap a word to hear it)"))}
   if(r.pace!=null&&r.speechDur>r.ref*1.25)tips.push(LANG==="ar"?"أبطأ من الأصل. جرّب تسرّع شوية وتربط الكلمات.":"You are slower than the original. Link the words and keep moving.");
@@ -960,10 +976,17 @@ function drain(){const q_=window.SHD_DATA||[];while(q_.length){const a=q_.shift(
 let LOADING=true;
 function loadLib(){FILES=window.SHD_FILES||["sfd","chad","eh","eep","bbc","lucy","tvs","rach","van"];let done=0;const tot=FILES.length;
   const prog=()=>{const el=$("#loadMsg");if(el)el.textContent=`Loading library… ${done}/${tot}`;const b=$("#loadBar");if(b)b.style.width=(done/tot*100)+"%"};
-  const fin=()=>{done++;prog();if(done===tot){drain();LOADING=false;if(!LIB.length)$("#rails").innerHTML='<p style="color:var(--warn)">Library files not found. Upload the data folder next to index.html (see instructions).</p>';else renderHome()}};
-  FILES.forEach(f=>{const sc=document.createElement("script");sc.src="data/"+f+".js";sc.onload=fin;sc.onerror=fin;document.head.appendChild(sc)})}
-{const fs=document.createElement("script");fs.src="data/files.js";fs.onload=loadLib;fs.onerror=loadLib;document.head.appendChild(fs)}
+  const fin=()=>{done++;prog();if(done===tot){drain();LOADING=false;if(!LIB.length)$("#rails").innerHTML='<p style="color:var(--warn)">Library files not found: '+Object.keys(__shd.req).filter(k=>!__shd.req[k]).join(', ')+'. Upload the data folder next to index.html.</p>';else renderHome()}};
+  FILES.forEach(f=>{const sc=document.createElement("script");sc.src="data/"+f+".js";sc.onload=()=>{shdMark("data/"+f+".js",true);fin()};sc.onerror=()=>{shdMark("data/"+f+".js",false);fin()};document.head.appendChild(sc)})}
+{const fs=document.createElement("script");fs.src="data/files.js?v=10";fs.onload=function(){shdMark("data/files.js",true);loadLib()};fs.onerror=function(){shdMark("data/files.js",false);loadLib()};document.head.appendChild(fs)}
 
+
+/* ---------- site files check (Progress) ---------- */
+function filesCard(){const v=$("#v-progress");if(!v)return;let c=$("#filesCard");if(!c){c=document.createElement("div");c.id="filesCard";c.className="card pad";c.style.marginTop="16px";v.appendChild(c)}
+  const names=["data/files.js",...(window.SHD_FILES||[]).map(f=>"data/"+f+".js"),"data/learn.js","data/learn-app.js","data/resources.js","data/stt.js","data/stt-ui.js"];
+  const bad=names.filter(n=>__shd.req[n]===false),pend=names.filter(n=>__shd.req[n]===undefined),ok=names.length-bad.length-pend.length;
+  c.innerHTML='<div class="lbl">Site files (v'+__shd.v+')</div><div style="margin-top:8px">'+ok+' of '+names.length+' files loaded'+(bad.length?'. <b style="color:var(--bad)">Missing: '+bad.join(", ")+'</b>':'. <b style="color:var(--ok)">Everything is in place.</b>')+'</div>'}
+{const _r0=renderProgress;renderProgress=function(){_r0();filesCard()}}
 function renderWhy(r){const el=$("#why");if(!el)return;if(r.noSpeech){el.innerHTML="";return}
   const l=S.lines[idx],ws=l.text.split(/\s+/);const miss=[],close=[];if(r.marks)ws.forEach((w,i)=>{const c=w.replace(/[^\w']/g,"");if(!c)return;if(r.marks[i]==="miss")miss.push(c);else if(r.marks[i]==="close")close.push(c)});
   const L=[];if(r.acc!=null)L.push([Math.round((100-r.acc)*.65),r.marks?`${miss.length} word${miss.length===1?"":"s"} not heard${close.length?`, ${close.length} unclear`:""}${r.extra&&r.extra.length?`, ${r.extra.length} extra`:""}`:""]);
@@ -1054,11 +1077,11 @@ if(sessions.length){/* keep empty state; resume lives in Library */}
 window.addEventListener("resize",()=>{if(S&&S.lines[idx]&&S.lines[idx].lastRes&&$("#result").classList.contains("on"))drawWave(S.lines[idx].lastRes)});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&player&&playerReady)try{player.pauseVideo()}catch{}});
 </script>
-<script src="data/learn.js"></script>
-<script src="data/resources.js"></script>
-<script src="data/learn-app.js"></script>
-<script src="data/stt.js"></script>
-<script src="data/stt-ui.js"></script>
+<script src="data/learn.js?v=10" onload="shdMark('data/learn.js',true)" onerror="shdMark('data/learn.js',false)"></script>
+<script src="data/resources.js?v=10" onload="shdMark('data/resources.js',true)" onerror="shdMark('data/resources.js',false)"></script>
+<script src="data/learn-app.js?v=10" onload="shdMark('data/learn-app.js',true)" onerror="shdMark('data/learn-app.js',false)"></script>
+<script src="data/stt.js?v=10" onload="shdMark('data/stt.js',true)" onerror="shdMark('data/stt.js',false)"></script>
+<script src="data/stt-ui.js?v=10" onload="shdMark('data/stt-ui.js',true)" onerror="shdMark('data/stt-ui.js',false)"></script>
 
 </body>
 </html>
