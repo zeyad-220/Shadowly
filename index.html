@@ -278,6 +278,7 @@ main{position:relative;z-index:0}
 .lvnote{font-size:12px;color:var(--tx3);flex:1 1 100%;margin:-4px 0 0 4px}
 .toolbar.big{position:static!important}
 .cmp{font-size:14.5px;margin:4px 0;color:var(--tx2)}.cmp span{display:inline-block;min-width:62px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}.cmp b{color:var(--tx)}
+.loadbox{padding:30px 0;color:var(--tx2)}.lbar{height:4px;border-radius:4px;background:var(--line);margin:12px 0 22px;overflow:hidden;max-width:360px}.lbar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}.skel{display:flex;gap:16px}.skel i{flex:1;aspect-ratio:16/11;border-radius:18px;background:linear-gradient(100deg,var(--card) 30%,var(--bg2) 50%,var(--card) 70%);background-size:200% 100%;animation:skl 1.4s linear infinite}@keyframes skl{to{background-position:-200% 0}}
 </style>
 </head>
 <body>
@@ -633,7 +634,7 @@ function endSync(){syncing=false;$("#syncBox").classList.remove("on");try{player
   saveSession();renderAll()}
 
 /* ---------- recording ---------- */
-let stream=null,mr=null,chunks=[],ac=null,an=null,raf=null,sr=null,srText="",recT0=0,autoStop=null,heardSpeech=false,lastVoice=0,aborted=false;
+let srDone=null,srErr="",srBase="",srRun=false;let stream=null,mr=null,chunks=[],ac=null,an=null,raf=null,sr=null,srText="",recT0=0,autoStop=null,heardSpeech=false,lastVoice=0,aborted=false;
 function setState(a,b){$("#recState").textContent=a;$("#recHint").textContent=b}
 async function getMic(){
   if(stream&&stream.active)return stream;
@@ -642,7 +643,7 @@ async function getMic(){
 }
 $("#recBtn").onclick=()=>{if(busy==="rec"||busy==="wait"){stopRec()}else beginAttempt()};
 var cdT=[];
-function releaseMic(){try{sr&&sr.abort&&sr.abort()}catch{}sr=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("#recPill").classList.remove("on");document.body.classList.remove("isrec")}
+function releaseMic(keepSR){if(!keepSR){try{sr&&sr.abort&&sr.abort()}catch{}sr=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("#recPill").classList.remove("on");document.body.classList.remove("isrec")}
 function countdown(n,cb){clearcd();const el=$("#cd");el.classList.add("on");let k=n;const step=()=>{if(busy!=="wait"){clearcd();return}el.textContent=k>0?k:"";setState(LANG==="ar"?"دورك بعد "+k:"Your turn in "+k+"…",LANG==="ar"?"جهّز نفسك":"Get ready");if(k<=0){clearcd();cb();return}k--;cdT.push(setTimeout(step,1000))};step()}
 function clearcd(){cdT.forEach(clearTimeout);cdT=[];const el=$("#cd");if(el){el.classList.remove("on");el.textContent=""}}
 async function beginAttempt(){
@@ -668,7 +669,17 @@ function startRec(maxSec){
     if(mode==="after"&&heardSpeech&&Date.now()-lastVoice>1700&&Date.now()-recT0>1200){stopRec();return}
     raf=requestAnimationFrame(loopM)};loopM();
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SR){try{sr=new SR();sr.lang="en-US";sr.continuous=true;sr.interimResults=true;sr.onresult=e=>{let t="";for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+" ";srText=t.trim()};sr.onerror=()=>{};sr.start()}catch{sr=null}}
+  srErr="";srBase="";srRun=false;srDone=null;
+  if(SR){try{
+    srDone=new Promise(res=>{
+      const mkSr=()=>{const r=new SR();r.lang="en-US";r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+        r.onstart=()=>{srRun=true};
+        r.onresult=e=>{let t="";for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript+" ";srText=(srBase+" "+t).trim();if(busy==="rec"){const h=$("#recHint");if(h)h.textContent=(LANG==="ar"?"سمعتك: ":"Hearing: ")+srText}};
+        r.onerror=e=>{if(e.error&&e.error!=="aborted"&&e.error!=="no-speech")srErr=e.error;if(e.error==="no-speech"&&!srErr)srErr="no-speech"};
+        r.onend=()=>{if(busy==="rec"&&!aborted&&!/not-allowed|service-not-allowed|audio-capture|network|language-not-supported/.test(srErr)){srBase=srText;try{sr=mkSr();sr.start();return}catch{}}res()};
+        return r};
+      sr=mkSr();sr.start()});
+  }catch(e){sr=null;srErr="start-failed"}}
   $("#recBtn").className="rec live";setState(LANG==="ar"?"بسجّل... اتكلم":"Recording… speak now",mode==="after"?(LANG==="ar"?"هيقف لوحده لما تسكت":"Stops by itself when you pause."):(LANG==="ar"?"اتكلم مع الصوت الأصلي":"Speak together with the original."));
   $("#recIco").innerHTML='<rect x="6" y="6" width="12" height="12" rx="2.5"/>';
   autoStop=setTimeout(()=>{if(busy==="rec")stopRec()},maxSec*1000);
@@ -683,8 +694,10 @@ function stopRec(abort){clearcd();
 }
 async function onRecStop(){
   if(aborted){busy=null;releaseMic();return}
-  busy="proc";releaseMic();setState(LANG==="ar"?"بحلل...":"Analysing…","");
-  await new Promise(r=>setTimeout(r,450));// let recognition flush
+  busy="proc";releaseMic(true);setState(LANG==="ar"?"بحلل...":"Analysing…",LANG==="ar"?"بستنى نتيجة التعرف على الكلام":"Waiting for the speech recogniser to finish…");
+  try{sr&&sr.stop()}catch{}
+  if(srDone)await Promise.race([srDone,new Promise(r=>setTimeout(r,3500))]);
+  await new Promise(r=>setTimeout(r,150));try{sr&&sr.abort&&sr.abort()}catch{}sr=null;
   const blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});
   const l=S.lines[idx];if(l.rec)URL.revokeObjectURL(l.rec.url);
   const res=await analyse(blob,l);l.rec={blob,url:URL.createObjectURL(blob)};l.lastRes=res;
@@ -710,7 +723,7 @@ async function analyse(blob,l){
     peaks._first=first*.02;peaks._last=(last+1)*.02;
   }catch(e){}
   const tw=norm(l.text);let acc=null,marks=null,said=srText,extra=[];const srOK=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
-  if(said){const sw=norm(said);marks=align(tw,sw);extra=sw.filter((w,k)=>!marks.ms[k]);const pts=marks.reduce((a,m)=>a+(m==="ok"?1:m==="close"?.7:0),0);acc=Math.round(pts/(tw.length+extra.length*.5)*100)}else if(srOK){acc=0;marks=tw.map(()=>"miss")}
+  if(said){const sw=norm(said);marks=align(tw,sw);extra=sw.filter((w,k)=>!marks.ms[k]);const pts=marks.reduce((a,m)=>a+(m==="ok"?1:m==="close"?.7:0),0);acc=Math.round(pts/(tw.length+extra.length*.5)*100)}else if(srOK&&!/not-allowed|service-not-allowed|audio-capture|network|language-not-supported|start-failed/.test(srErr)){acc=0;marks=tw.map(()=>"miss")}
   const ref=hasTiming(l)?(l.end-l.start)/rate:tw.length/2.6/rate;
   let pace=null;if(speechDur>0){const r=speechDur/ref;pace=Math.round(clamp(100-Math.abs(1-r)*110,0,100));}
   const noSpeech=speechDur<.3;
@@ -718,9 +731,10 @@ async function analyse(blob,l){
   let score,heard=!!(said&&said.trim());
   if(noSpeech)score=0;
   else if(acc!=null){const q=(0.8+0.1*(pace??70)/100+0.1*(flu??70)/100);score=Math.round(clamp(acc*q,0,100))}
+  else if(srOK&&/not-allowed|service-not-allowed|audio-capture|network|language-not-supported|start-failed/.test(srErr)){score=Math.min(35,Math.round((pace??40)*.2+(flu??40)*.15))}
   else if(srOK){score=Math.min(8,Math.round(((pace??0)+(flu??0))/30))} // recogniser heard nothing usable
   else score=Math.min(35,Math.round((pace??40)*.2+(flu??40)*.15)); // no recogniser: pace-only estimate, capped
-  return{score,acc,pace,flu,extra,tw,marks,said,srOK,peaks,total,speechDur,ref,noSpeech,pauses};
+  return{score,acc,pace,flu,extra,tw,marks,said,srOK,srErr:said?"":srErr,peaks,total,speechDur,ref,noSpeech,pauses};
 }
 function record(res,l){
   const first=l.best==null;if(l.best==null||res.score>l.best)l.best=res.score;
@@ -740,7 +754,7 @@ function showResult(r,quiet){
   let n=0;const el=$("#scoreN");const go=()=>{n+=Math.max(1,Math.round((r.score-n)/6));if(n>r.score)n=r.score;el.textContent=n;if(n<r.score)requestAnimationFrame(go)};quiet?el.textContent=r.score:go();
   $("#mAcc").textContent=r.acc==null?"n/a":r.acc+"%";$("#mPace").textContent=r.pace==null?"-":r.pace+"%";$("#mFlu").textContent=r.flu==null?"-":r.flu+"%";
   if(r.marks)$("#lineText").innerHTML=wordsHTML(S.lines[idx].text,r.marks);
-  $("#said").innerHTML=r.noSpeech?"<b>"+(LANG==="ar"?"مسمعتش صوت. جرّب تاني وقرّب من الميكروفون.":"I couldn't hear you. Try again, a bit closer to the mic.")+"</b>":r.said?`<div class="cmp"><span>${LANG==="ar"?"المطلوب":"Target"}</span> ${esc(S.lines[idx].text)}</div><div class="cmp"><span>${LANG==="ar"?"سمعتك":"I heard"}</span> <b>${esc(r.said)}</b></div>`:(r.srOK?(LANG==="ar"?"التعرف على الكلام مسمعش كلمات واضحة، فالدرجة قريبة من صفر. جرّب تاني بصوت أوضح.":"The recogniser did not catch any words from this take, so the score is near zero. Try again, louder and clearer."):(LANG==="ar"?"متصفحك مبيدعمش التعرف على الكلام، فمفيش تقييم للكلمات. الدرجة تقدير للسرعة فقط. استخدم Chrome.":"Your browser has no speech recognition, so the words are not checked. The score is a pace-only estimate. Use Chrome."));
+  $("#said").innerHTML=r.noSpeech?"<b>"+(LANG==="ar"?"مسمعتش صوت. جرّب تاني وقرّب من الميكروفون.":"I couldn't hear you. Try again, a bit closer to the mic.")+"</b>":r.said?`<div class="cmp"><span>${LANG==="ar"?"المطلوب":"Target"}</span> ${esc(S.lines[idx].text)}</div><div class="cmp"><span>${LANG==="ar"?"سمعتك":"I heard"}</span> <b>${esc(r.said)}</b></div>`:(r.srOK?(/not-allowed|service-not-allowed/.test(r.srErr)?"Speech recognition is blocked. Allow the microphone for this site in Chrome (lock icon in the address bar), then try again. The score here is a pace-only estimate.":/network/.test(r.srErr)?"Speech recognition could not reach Chrome\u2019s online service. Check your internet and try again. The score here is a pace-only estimate.":/audio-capture|start-failed|language-not-supported/.test(r.srErr)?"The recogniser could not use the microphone (another app or tab may be holding it). Close other apps that use the mic and try again. The score here is a pace-only estimate.":(LANG==="ar"?"التعرف على الكلام مسمعش كلمات واضحة، فالدرجة قريبة من صفر. جرّب تاني بصوت أوضح وقرّب من الميكروفون.":"The mic recorded sound, but the recogniser did not catch any words, so the score is near zero. Try again, a little louder and closer to the mic.")):(LANG==="ar"?"متصفحك مبيدعمش التعرف على الكلام، فمفيش تقييم للكلمات. الدرجة تقدير للسرعة فقط. استخدم Chrome.":"Your browser has no speech recognition, so the words are not checked. The score is a pace-only estimate. Use Chrome."));
   const tips=[];
   if(r.marks){const miss=S.lines[idx].text.split(/\s+/).filter((w,i)=>r.marks[i]==="miss").slice(0,4);if(miss.length)tips.push((LANG==="ar"?"ركّز على: ":"Work on: ")+miss.map(w=>`<b>${esc(w.replace(/[^\w']/g,""))}</b>`).join(", ")+(LANG==="ar"?" (اضغط على الكلمة تسمعها)":" (tap a word to hear it)"))}
   if(r.pace!=null&&r.speechDur>r.ref*1.25)tips.push(LANG==="ar"?"أبطأ من الأصل. جرّب تسرّع شوية وتربط الكلمات.":"You are slower than the original. Link the words and keep moving.");
@@ -843,7 +857,11 @@ $("#chkBtn").onclick=()=>{let ok=0,n=0;$$("#lineText input.gap").forEach(i=>{n++
 /* library files */
 let FILES=[],loaded=0,failed=0,rt=null;
 function drain(){const q_=window.SHD_DATA||[];while(q_.length){const a=q_.shift();a.forEach(v=>{if(!LIB.some(x=>x.id===v.id))LIB.push(v)})}}
-function loadLib(){FILES=window.SHD_FILES||["sfd","chad","eh","eep","bbc","lucy","tvs","rach","van"];FILES.forEach(f=>{const sc=document.createElement("script");sc.src="data/"+f+".js";sc.onload=()=>{loaded++;drain();clearTimeout(rt);rt=setTimeout(renderHome,120)};sc.onerror=()=>{failed++;if(failed===FILES.length){$("#rails").innerHTML='<p style="color:var(--warn)">Library files not found. Upload the data folder next to index.html (see instructions).</p>'}};document.head.appendChild(sc)})}
+let LOADING=true;
+function loadLib(){FILES=window.SHD_FILES||["sfd","chad","eh","eep","bbc","lucy","tvs","rach","van"];let done=0;const tot=FILES.length;
+  const prog=()=>{const el=$("#loadMsg");if(el)el.textContent=`Loading library… ${done}/${tot}`;const b=$("#loadBar");if(b)b.style.width=(done/tot*100)+"%"};
+  const fin=()=>{done++;prog();if(done===tot){drain();LOADING=false;if(!LIB.length)$("#rails").innerHTML='<p style="color:var(--warn)">Library files not found. Upload the data folder next to index.html (see instructions).</p>';else renderHome()}};
+  FILES.forEach(f=>{const sc=document.createElement("script");sc.src="data/"+f+".js";sc.onload=fin;sc.onerror=fin;document.head.appendChild(sc)})}
 {const fs=document.createElement("script");fs.src="data/files.js";fs.onload=loadLib;fs.onerror=loadLib;document.head.appendChild(fs)}
 
 function renderWhy(r){const el=$("#why");if(!el)return;if(r.noSpeech){el.innerHTML="";return}
@@ -883,6 +901,7 @@ LIB.forEach((v,i)=>{const m=v.t.match(/\b([ABC][12])\s*(?:[-–—\/]|to)\s*([AB
 function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
 function vcard(v,k){const best=(sessions.find(s=>s.yt===v.id)||{lines:[]}).lines;const done=best.filter(l=>l.best!=null).length;return `<button class="vc rv" data-id="${v.id}" style="--h:${hue(v.ch)};transition-delay:${(k%6)*60}ms"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.remove()"><span class="lv">${v.lx||v.lv}</span><span class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div><div class="bd"><small>${esc(v.tp)} · ${v.l.length} lines</small><b>${esc(v.t)}</b>${done?`<div class="bar"><i style="width:${done/v.l.length*100}%"></i></div>`:""}</div></button>`}
 function renderHome(){
+  if(LOADING){const r=$("#rails");if(r&&!$("#loadMsg"))r.innerHTML='<div class="loadbox"><div id="loadMsg">Loading library…</div><div class="lbar"><i id="loadBar"></i></div><div class="skel"><i></i><i></i><i></i><i></i></div></div>';return}
   CH=[...new Set(LIB.map(v=>v.ch))];calcLv();
   $("#hVid").textContent=LIB.length;$("#hCh").textContent=CH.length;$("#hLines").textContent=stats.lines;
   {const n=CH.map(c=>esc(c)).join(" <i>◆</i> ");$("#marq").innerHTML=n+" <i>◆</i> "+n+" <i>◆</i> "}
