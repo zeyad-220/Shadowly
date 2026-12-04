@@ -79,7 +79,7 @@ function todayView(w){
   m.append(h("h3",{text:T("2. Talk for one minute about this","٢. اتكلم دقيقة عن الموضوع ده")}),h("p",{class:"l-prompt",id:"lPrompt",text:LR.prompts[promptIdx]}));
   const out=h("span",{class:"l-timer",id:"lTimer",text:"01:00"});
   const tb=h("button",{class:"btn pri",type:"button",id:"lTB",onclick:()=>runTimer(tb,out)},T("Start timer","ابدأ التايمر"));
-  m.append(h("div",{class:"l-row"},out,tb,h("button",{class:"btn",type:"button",onclick:()=>{promptIdx=(promptIdx+1)%LR.prompts.length;q("#lPrompt").textContent=LR.prompts[promptIdx]}},T("Another topic","موضوع تاني")),h("button",{class:"btn",type:"button",onclick:()=>toStudio("Daily topic",[LR.prompts[promptIdx]])},T("Open in Studio","افتح في الاستوديو"))),
+  m.append(h("div",{class:"l-row"},out,tb,h("button",{class:"btn",type:"button",onclick:()=>{promptIdx=(promptIdx+1)%LR.prompts.length;q("#lPrompt").textContent=LR.prompts[promptIdx]}},T("Another topic","موضوع تاني"))),
     h("p",{class:"l-note",text:T("Speak in full sentences and keep going even if you make a mistake.","اتكلم جُمل كاملة وكمّل حتى لو غلطت.")}));
   w.append(m);
   const t=L.days[tk()]||{};

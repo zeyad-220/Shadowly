@@ -366,6 +366,7 @@ main{position:relative;z-index:0}
 .l-entry{border-inline-start:3px solid var(--ac);padding:2px 0 2px 12px}.l-entry small{color:var(--tx3)}
 .l-more{align-self:center}.l-mw{display:flex;justify-content:center}.l-speed button{font-size:12.5px}
 @media(max-width:620px){#v-learn h1{font-size:28px}.l-sub{top:96px}.l-turn{grid-template-columns:minmax(0,1fr) auto}.l-turn .l-who{grid-column:1/-1;padding-top:0}.l-bigline{font-size:22px}.l-big{font-size:52px}.l-cards{grid-template-columns:1fr}}
+.hlink{background:none;border:0;padding:8px 4px;margin-inline-start:6px;color:var(--tx3);font:inherit;font-size:14px;font-weight:500;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:.2s}.hlink:hover,.hlink:focus-visible{color:var(--tx2);text-decoration-color:currentColor;outline:none}
 .sttbar{display:none;height:6px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin-top:10px}.sttbar.on{display:block}.sttbar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
 .eng{display:flex;flex-direction:column;gap:12px}.eng .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.eng select{width:auto;max-width:100%;background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}
 </style>
@@ -395,7 +396,7 @@ main{position:relative;z-index:0}
       <div class="eyebrow"><i></i><span data-i="eyebrow">English shadowing studio</span></div>
       <h1 data-h1>Don't just listen.<br><em>Echo</em> it.</h1>
       <p data-i="heroP">Pick a real video, copy the speaker line by line, and see exactly how close you sound. Every day, a little closer.</p>
-      <div class="row"><button class="btn pri lg" id="heroStart"><span data-i="heroGo">Start today's pick</span></button><button class="btn lg" id="heroLearn"><span data-i="heroLearn">Daily mission</span></button></div>
+      <div class="row"><button class="btn pri lg" id="heroStart"><span data-i="heroGo">Start today's pick</span></button><button class="hlink" id="heroLearn" type="button"><span data-i="learn">Learn</span></button></div>
       
       <div class="hstats"><div><b id="hVid">0</b><span data-i="hVideos">Videos</span></div><div><b id="hCh">0</b><span data-i="hChannels">Channels</span></div><div><b id="hLines">0</b><span data-i="hLines">Lines shadowed</span></div></div>
     </div></div>
@@ -1083,7 +1084,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&player&&pl
 </script>
 <script src="data/learn.js?v=11" onload="shdMark('data/learn.js',true)" onerror="shdMark('data/learn.js',false)"></script>
 <script src="data/resources.js?v=11" onload="shdMark('data/resources.js',true)" onerror="shdMark('data/resources.js',false)"></script>
-<script src="data/learn-app.js?v=11" onload="shdMark('data/learn-app.js',true)" onerror="shdMark('data/learn-app.js',false)"></script>
+<script src="data/learn-app.js?v=12" onload="shdMark('data/learn-app.js',true)" onerror="shdMark('data/learn-app.js',false)"></script>
 <script src="data/stt.js?v=11" onload="shdMark('data/stt.js',true)" onerror="shdMark('data/stt.js',false)"></script>
 <script src="data/stt-ui.js?v=11" onload="shdMark('data/stt-ui.js',true)" onerror="shdMark('data/stt-ui.js',false)"></script>
 
